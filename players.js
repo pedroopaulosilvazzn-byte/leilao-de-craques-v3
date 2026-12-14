@@ -1,4 +1,4 @@
-// Base provisória: CSV de 2026-10-11. Clubes não verificados. Brasileirão pendente.
+// Base provisória: 167 registros originais + 33 estimativas para o jogo. Clubes e URLs de fotos não verificados.
 module.exports = [
   {
     "id": 231747,
@@ -22,7 +22,8 @@ module.exports = [
       "vision": 83,
       "strength": 77,
       "reflexes": 6
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/231/747/26_120.png"
   },
   {
     "id": 239085,
@@ -45,7 +46,8 @@ module.exports = [
       "vision": 75,
       "strength": 93,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/239/085/26_120.png"
   },
   {
     "id": 192119,
@@ -68,7 +70,8 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 90
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/192/119/26_120.png"
   },
   {
     "id": 202126,
@@ -91,12 +94,13 @@ module.exports = [
       "vision": 86,
       "strength": 87,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/202/126/26_120.png"
   },
   {
     "id": 231443,
     "name": "Ousmane Dembélé",
-    "club": "Paris SG",
+    "club": "PSG",
     "position": "ATA",
     "positions": [
       "ATA",
@@ -116,7 +120,8 @@ module.exports = [
       "vision": 84,
       "strength": 67,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/231/443/26_120.png"
   },
   {
     "id": 231866,
@@ -140,7 +145,8 @@ module.exports = [
       "vision": 85,
       "strength": 80,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/231/866/26_120.png"
   },
   {
     "id": 247827,
@@ -164,7 +170,8 @@ module.exports = [
       "vision": 94,
       "strength": 62,
       "reflexes": 10
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/247/827/26_120.png"
   },
   {
     "id": 251854,
@@ -188,7 +195,8 @@ module.exports = [
       "vision": 93,
       "strength": 70,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/251/854/26_120.png"
   },
   {
     "id": 252371,
@@ -213,12 +221,13 @@ module.exports = [
       "vision": 89,
       "strength": 80,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/252/371/26_120.png"
   },
   {
     "id": 255253,
     "name": "Vitinha",
-    "club": "Paris SG",
+    "club": "PSG",
     "position": "MAT",
     "positions": [
       "MAT",
@@ -237,7 +246,8 @@ module.exports = [
       "vision": 92,
       "strength": 59,
       "reflexes": 5
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/255/253/26_120.png"
   },
   {
     "id": 277643,
@@ -260,12 +270,13 @@ module.exports = [
       "vision": 89,
       "strength": 60,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/277/643/26_120.png"
   },
   {
     "id": 212198,
     "name": "Bruno Fernandes",
-    "club": "Man Utd",
+    "club": "Manchester United",
     "position": "MAT",
     "positions": [
       "MAT"
@@ -283,7 +294,8 @@ module.exports = [
       "vision": 95,
       "strength": 61,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/212/198/26_120.png"
   },
   {
     "id": 230621,
@@ -306,7 +318,8 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 90
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/230/621/26_120.png"
   },
   {
     "id": 232580,
@@ -329,7 +342,8 @@ module.exports = [
       "vision": 63,
       "strength": 89,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/232/580/26_120.png"
   },
   {
     "id": 238794,
@@ -353,12 +367,13 @@ module.exports = [
       "vision": 85,
       "strength": 68,
       "reflexes": 10
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/238/794/26_120.png"
   },
   {
     "id": 247635,
     "name": "Khvicha Kvaratskhelia",
-    "club": "Paris SG",
+    "club": "PSG",
     "position": "PE",
     "positions": [
       "PE",
@@ -377,12 +392,13 @@ module.exports = [
       "vision": 87,
       "strength": 79,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/247/635/26_120.png"
   },
   {
     "id": 252145,
     "name": "Nuno Mendes",
-    "club": "Paris SG",
+    "club": "PSG",
     "position": "LE",
     "positions": [
       "LE",
@@ -401,12 +417,13 @@ module.exports = [
       "vision": 72,
       "strength": 78,
       "reflexes": 15
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/252/145/26_120.png"
   },
   {
     "id": 256196,
     "name": "Willian Pacho",
-    "club": "Paris SG",
+    "club": "PSG",
     "position": "ZAG",
     "positions": [
       "ZAG"
@@ -424,7 +441,8 @@ module.exports = [
       "vision": 58,
       "strength": 89,
       "reflexes": 10
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/256/196/26_120.png"
   },
   {
     "id": 200389,
@@ -447,7 +465,8 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 87
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/200/389/26_120.png"
   },
   {
     "id": 203376,
@@ -470,7 +489,8 @@ module.exports = [
       "vision": 70,
       "strength": 92,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/203/376/26_120.png"
   },
   {
     "id": 212622,
@@ -495,7 +515,8 @@ module.exports = [
       "vision": 86,
       "strength": 69,
       "reflexes": 15
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/212/622/26_120.png"
   },
   {
     "id": 220901,
@@ -518,7 +539,8 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 88
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/220/901/26_120.png"
   },
   {
     "id": 233419,
@@ -543,7 +565,8 @@ module.exports = [
       "vision": 87,
       "strength": 67,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/233/419/26_120.png"
   },
   {
     "id": 234378,
@@ -567,12 +590,13 @@ module.exports = [
       "vision": 84,
       "strength": 78,
       "reflexes": 9
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/234/378/26_120.png"
   },
   {
     "id": 235212,
     "name": "Achraf Hakimi",
-    "club": "Paris SG",
+    "club": "PSG",
     "position": "LD",
     "positions": [
       "LD",
@@ -591,7 +615,8 @@ module.exports = [
       "vision": 78,
       "strength": 75,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/235/212/26_120.png"
   },
   {
     "id": 241084,
@@ -615,7 +640,8 @@ module.exports = [
       "vision": 84,
       "strength": 69,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/241/084/26_120.png"
   },
   {
     "id": 243715,
@@ -638,12 +664,13 @@ module.exports = [
       "vision": 62,
       "strength": 86,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/243/715/26_120.png"
   },
   {
     "id": 272834,
     "name": "João Neves",
-    "club": "Paris SG",
+    "club": "PSG",
     "position": "MAT",
     "positions": [
       "MAT",
@@ -662,12 +689,13 @@ module.exports = [
       "vision": 88,
       "strength": 73,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/272/834/26_120.png"
   },
   {
     "id": 207865,
     "name": "Marquinhos",
-    "club": "Paris SG",
+    "club": "PSG",
     "position": "ZAG",
     "positions": [
       "ZAG"
@@ -685,7 +713,8 @@ module.exports = [
       "vision": 76,
       "strength": 79,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/207/865/26_120.png"
   },
   {
     "id": 212831,
@@ -708,7 +737,8 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 86
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/212/831/26_120.png"
   },
   {
     "id": 213331,
@@ -731,12 +761,13 @@ module.exports = [
       "vision": 57,
       "strength": 91,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/213/331/26_120.png"
   },
   {
     "id": 215698,
     "name": "Mike Maignan",
-    "club": "Milano FC",
+    "club": "Milan",
     "position": "GOL",
     "positions": [
       "GOL"
@@ -754,12 +785,13 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 89
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/215/698/26_120.png"
   },
   {
     "id": 224232,
     "name": "Nicolò Barella",
-    "club": "Lombardia FC",
+    "club": "Inter de Milão",
     "position": "MAT",
     "positions": [
       "MAT",
@@ -778,7 +810,8 @@ module.exports = [
       "vision": 86,
       "strength": 56,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/224/232/26_120.png"
   },
   {
     "id": 229558,
@@ -801,12 +834,13 @@ module.exports = [
       "vision": 62,
       "strength": 86,
       "reflexes": 9
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/229/558/26_120.png"
   },
   {
     "id": 231478,
     "name": "Lautaro Martínez",
-    "club": "Lombardia FC",
+    "club": "Inter de Milão",
     "position": "ATA",
     "positions": [
       "ATA"
@@ -824,7 +858,8 @@ module.exports = [
       "vision": 79,
       "strength": 65,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/231/478/26_120.png"
   },
   {
     "id": 235073,
@@ -847,7 +882,8 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 88
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/235/073/26_120.png"
   },
   {
     "id": 239053,
@@ -873,7 +909,8 @@ module.exports = [
       "vision": 85,
       "strength": 82,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/239/053/26_120.png"
   },
   {
     "id": 239818,
@@ -896,7 +933,8 @@ module.exports = [
       "vision": 64,
       "strength": 87,
       "reflexes": 12
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/239/818/26_120.png"
   },
   {
     "id": 246669,
@@ -919,7 +957,8 @@ module.exports = [
       "vision": 87,
       "strength": 71,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/246/669/26_120.png"
   },
   {
     "id": 247819,
@@ -942,7 +981,8 @@ module.exports = [
       "vision": 72,
       "strength": 87,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/247/819/26_120.png"
   },
   {
     "id": 256790,
@@ -966,7 +1006,8 @@ module.exports = [
       "vision": 84,
       "strength": 61,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/256/790/26_120.png"
   },
   {
     "id": 222665,
@@ -989,12 +1030,13 @@ module.exports = [
       "vision": 89,
       "strength": 55,
       "reflexes": 10
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/222/665/26_120.png"
   },
   {
     "id": 226268,
     "name": "Federico Dimarco",
-    "club": "Lombardia FC",
+    "club": "Inter de Milão",
     "position": "LE",
     "positions": [
       "LE",
@@ -1013,12 +1055,13 @@ module.exports = [
       "vision": 82,
       "strength": 65,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/226/268/26_120.png"
   },
   {
     "id": 226271,
     "name": "Fabián Ruiz",
-    "club": "Paris SG",
+    "club": "PSG",
     "position": "MAT",
     "positions": [
       "MAT",
@@ -1037,7 +1080,8 @@ module.exports = [
       "vision": 88,
       "strength": 70,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/226/271/26_120.png"
   },
   {
     "id": 228702,
@@ -1061,7 +1105,8 @@ module.exports = [
       "vision": 86,
       "strength": 73,
       "reflexes": 9
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/228/702/26_120.png"
   },
   {
     "id": 233731,
@@ -1084,7 +1129,8 @@ module.exports = [
       "vision": 78,
       "strength": 75,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/233/731/26_120.png"
   },
   {
     "id": 236772,
@@ -1110,7 +1156,8 @@ module.exports = [
       "vision": 86,
       "strength": 69,
       "reflexes": 6
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/236/772/26_120.png"
   },
   {
     "id": 237238,
@@ -1134,12 +1181,13 @@ module.exports = [
       "vision": 79,
       "strength": 83,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/237/238/26_120.png"
   },
   {
     "id": 237383,
     "name": "Alessandro Bastoni",
-    "club": "Lombardia FC",
+    "club": "Inter de Milão",
     "position": "ZAG",
     "positions": [
       "ZAG"
@@ -1157,7 +1205,8 @@ module.exports = [
       "vision": 72,
       "strength": 82,
       "reflexes": 12
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/237/383/26_120.png"
   },
   {
     "id": 239231,
@@ -1180,7 +1229,8 @@ module.exports = [
       "vision": 77,
       "strength": 69,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/239/231/26_120.png"
   },
   {
     "id": 239580,
@@ -1203,7 +1253,8 @@ module.exports = [
       "vision": 50,
       "strength": 89,
       "reflexes": 6
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/239/580/26_120.png"
   },
   {
     "id": 241651,
@@ -1226,7 +1277,8 @@ module.exports = [
       "vision": 76,
       "strength": 91,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/241/651/26_120.png"
   },
   {
     "id": 246191,
@@ -1250,7 +1302,8 @@ module.exports = [
       "vision": 84,
       "strength": 72,
       "reflexes": 6
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/246/191/26_120.png"
   },
   {
     "id": 247090,
@@ -1274,7 +1327,8 @@ module.exports = [
       "vision": 86,
       "strength": 67,
       "reflexes": 10
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/247/090/26_120.png"
   },
   {
     "id": 247851,
@@ -1298,7 +1352,8 @@ module.exports = [
       "vision": 86,
       "strength": 73,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/247/851/26_120.png"
   },
   {
     "id": 251570,
@@ -1322,12 +1377,13 @@ module.exports = [
       "vision": 87,
       "strength": 67,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/251/570/26_120.png"
   },
   {
     "id": 252154,
     "name": "Marco Carnesecchi",
-    "club": "Bergamo Calcio",
+    "club": "Atalanta",
     "position": "GOL",
     "positions": [
       "GOL"
@@ -1345,7 +1401,8 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 87
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/252/154/26_120.png"
   },
   {
     "id": 256079,
@@ -1369,7 +1426,8 @@ module.exports = [
       "vision": 80,
       "strength": 76,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/256/079/26_120.png"
   },
   {
     "id": 256630,
@@ -1393,7 +1451,8 @@ module.exports = [
       "vision": 87,
       "strength": 52,
       "reflexes": 10
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/256/630/26_120.png"
   },
   {
     "id": 259532,
@@ -1416,12 +1475,13 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 88
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/259/532/26_120.png"
   },
   {
     "id": 271421,
     "name": "Désiré Doué",
-    "club": "Paris SG",
+    "club": "PSG",
     "position": "PD",
     "positions": [
       "PD",
@@ -1441,7 +1501,8 @@ module.exports = [
       "vision": 79,
       "strength": 82,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/271/421/26_120.png"
   },
   {
     "id": 278046,
@@ -1464,12 +1525,13 @@ module.exports = [
       "vision": 81,
       "strength": 83,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/278/046/26_120.png"
   },
   {
     "id": 177003,
     "name": "Luka Modrić",
-    "club": "Milano FC",
+    "club": "Milan",
     "position": "MAT",
     "positions": [
       "MAT",
@@ -1488,7 +1550,8 @@ module.exports = [
       "vision": 88,
       "strength": 48,
       "reflexes": 9
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/177/003/26_120.png"
   },
   {
     "id": 192985,
@@ -1511,7 +1574,8 @@ module.exports = [
       "vision": 92,
       "strength": 67,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/192/985/26_120.png"
   },
   {
     "id": 199503,
@@ -1535,7 +1599,8 @@ module.exports = [
       "vision": 85,
       "strength": 76,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/199/503/26_120.png"
   },
   {
     "id": 202811,
@@ -1558,7 +1623,8 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 85
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/202/811/26_120.png"
   },
   {
     "id": 204935,
@@ -1581,12 +1647,13 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 87
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/204/935/26_120.png"
   },
   {
     "id": 208128,
     "name": "Hakan Çalhanoğlu",
-    "club": "Lombardia FC",
+    "club": "Inter de Milão",
     "position": "VOL",
     "positions": [
       "VOL",
@@ -1605,12 +1672,13 @@ module.exports = [
       "vision": 85,
       "strength": 56,
       "reflexes": 10
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/208/128/26_120.png"
   },
   {
     "id": 210008,
     "name": "Adrien Rabiot",
-    "club": "Milano FC",
+    "club": "Milan",
     "position": "MAT",
     "positions": [
       "MAT",
@@ -1629,7 +1697,8 @@ module.exports = [
       "vision": 84,
       "strength": 83,
       "reflexes": 15
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/210/008/26_120.png"
   },
   {
     "id": 210035,
@@ -1654,7 +1723,8 @@ module.exports = [
       "vision": 85,
       "strength": 53,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/210/035/26_120.png"
   },
   {
     "id": 211110,
@@ -1678,7 +1748,8 @@ module.exports = [
       "vision": 87,
       "strength": 62,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/211/110/26_120.png"
   },
   {
     "id": 215441,
@@ -1701,12 +1772,13 @@ module.exports = [
       "vision": 79,
       "strength": 85,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/215/441/26_120.png"
   },
   {
     "id": 216393,
     "name": "Youri Tielemans",
-    "club": "Man Utd",
+    "club": "Manchester United",
     "position": "MAT",
     "positions": [
       "MAT",
@@ -1725,7 +1797,8 @@ module.exports = [
       "vision": 87,
       "strength": 69,
       "reflexes": 12
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/216/393/26_120.png"
   },
   {
     "id": 225375,
@@ -1751,7 +1824,8 @@ module.exports = [
       "vision": 78,
       "strength": 69,
       "reflexes": 12
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/225/375/26_120.png"
   },
   {
     "id": 226161,
@@ -1776,12 +1850,13 @@ module.exports = [
       "vision": 81,
       "strength": 78,
       "reflexes": 15
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/226/161/26_120.png"
   },
   {
     "id": 228093,
     "name": "Marcus Thuram",
-    "club": "Lombardia FC",
+    "club": "Inter de Milão",
     "position": "ATA",
     "positions": [
       "ATA"
@@ -1799,7 +1874,8 @@ module.exports = [
       "vision": 78,
       "strength": 84,
       "reflexes": 15
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/228/093/26_120.png"
   },
   {
     "id": 230869,
@@ -1822,7 +1898,8 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 85
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/230/869/26_120.png"
   },
   {
     "id": 230872,
@@ -1845,12 +1922,13 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 86
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/230/872/26_120.png"
   },
   {
     "id": 241096,
     "name": "Sandro Tonali",
-    "club": "Spurs",
+    "club": "Tottenham",
     "position": "VOL",
     "positions": [
       "VOL",
@@ -1869,7 +1947,8 @@ module.exports = [
       "vision": 79,
       "strength": 82,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/241/096/26_120.png"
   },
   {
     "id": 241159,
@@ -1892,7 +1971,8 @@ module.exports = [
       "vision": 67,
       "strength": 83,
       "reflexes": 12
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/241/159/26_120.png"
   },
   {
     "id": 241236,
@@ -1916,7 +1996,8 @@ module.exports = [
       "vision": 83,
       "strength": 77,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/241/236/26_120.png"
   },
   {
     "id": 241486,
@@ -1941,7 +2022,8 @@ module.exports = [
       "vision": 74,
       "strength": 84,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/241/486/26_120.png"
   },
   {
     "id": 244176,
@@ -1965,7 +2047,8 @@ module.exports = [
       "vision": 84,
       "strength": 84,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/244/176/26_120.png"
   },
   {
     "id": 245037,
@@ -1991,7 +2074,8 @@ module.exports = [
       "vision": 79,
       "strength": 81,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/245/037/26_120.png"
   },
   {
     "id": 246104,
@@ -2015,7 +2099,8 @@ module.exports = [
       "vision": 82,
       "strength": 79,
       "reflexes": 12
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/246/104/26_120.png"
   },
   {
     "id": 246863,
@@ -2039,7 +2124,8 @@ module.exports = [
       "vision": 81,
       "strength": 91,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/246/863/26_120.png"
   },
   {
     "id": 251517,
@@ -2063,7 +2149,8 @@ module.exports = [
       "vision": 70,
       "strength": 82,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/251/517/26_120.png"
   },
   {
     "id": 257289,
@@ -2087,7 +2174,8 @@ module.exports = [
       "vision": 79,
       "strength": 70,
       "reflexes": 12
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/257/289/26_120.png"
   },
   {
     "id": 257534,
@@ -2111,7 +2199,8 @@ module.exports = [
       "vision": 88,
       "strength": 60,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/257/534/26_120.png"
   },
   {
     "id": 264652,
@@ -2135,7 +2224,8 @@ module.exports = [
       "vision": 79,
       "strength": 64,
       "reflexes": 6
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/264/652/26_120.png"
   },
   {
     "id": 277179,
@@ -2159,7 +2249,8 @@ module.exports = [
       "vision": 84,
       "strength": 62,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/277/179/26_120.png"
   },
   {
     "id": 78012,
@@ -2183,7 +2274,8 @@ module.exports = [
       "vision": 80,
       "strength": 73,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/078/012/26_120.png"
   },
   {
     "id": 193698,
@@ -2206,7 +2298,8 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 84
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/193/698/26_120.png"
   },
   {
     "id": 210676,
@@ -2229,7 +2322,8 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 85
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/210/676/26_120.png"
   },
   {
     "id": 212218,
@@ -2252,7 +2346,8 @@ module.exports = [
       "vision": 79,
       "strength": 84,
       "reflexes": 5
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/212/218/26_120.png"
   },
   {
     "id": 218667,
@@ -2277,7 +2372,8 @@ module.exports = [
       "vision": 84,
       "strength": 49,
       "reflexes": 9
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/218/667/26_120.png"
   },
   {
     "id": 222077,
@@ -2301,7 +2397,8 @@ module.exports = [
       "vision": 82,
       "strength": 67,
       "reflexes": 15
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/222/077/26_120.png"
   },
   {
     "id": 227678,
@@ -2324,7 +2421,8 @@ module.exports = [
       "vision": 75,
       "strength": 79,
       "reflexes": 9
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/227/678/26_120.png"
   },
   {
     "id": 228813,
@@ -2348,7 +2446,8 @@ module.exports = [
       "vision": 86,
       "strength": 64,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/228/813/26_120.png"
   },
   {
     "id": 229476,
@@ -2371,7 +2470,8 @@ module.exports = [
       "vision": 70,
       "strength": 87,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/229/476/26_120.png"
   },
   {
     "id": 229582,
@@ -2394,7 +2494,8 @@ module.exports = [
       "vision": 56,
       "strength": 79,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/229/582/26_120.png"
   },
   {
     "id": 230142,
@@ -2417,7 +2518,8 @@ module.exports = [
       "vision": 84,
       "strength": 73,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/230/142/26_120.png"
   },
   {
     "id": 235794,
@@ -2441,7 +2543,8 @@ module.exports = [
       "vision": 85,
       "strength": 67,
       "reflexes": 10
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/235/794/26_120.png"
   },
   {
     "id": 236987,
@@ -2465,7 +2568,8 @@ module.exports = [
       "vision": 79,
       "strength": 77,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/236/987/26_120.png"
   },
   {
     "id": 237678,
@@ -2488,7 +2592,8 @@ module.exports = [
       "vision": 64,
       "strength": 91,
       "reflexes": 15
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/237/678/26_120.png"
   },
   {
     "id": 237692,
@@ -2512,7 +2617,8 @@ module.exports = [
       "vision": 84,
       "strength": 36,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/237/692/26_120.png"
   },
   {
     "id": 238074,
@@ -2537,7 +2643,8 @@ module.exports = [
       "vision": 78,
       "strength": 87,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/238/074/26_120.png"
   },
   {
     "id": 240130,
@@ -2560,12 +2667,13 @@ module.exports = [
       "vision": 69,
       "strength": 79,
       "reflexes": 15
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/240/130/26_120.png"
   },
   {
     "id": 240243,
     "name": "Matheus Cunha",
-    "club": "Man Utd",
+    "club": "Manchester United",
     "position": "PE",
     "positions": [
       "PE",
@@ -2585,12 +2693,13 @@ module.exports = [
       "vision": 82,
       "strength": 68,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/240/243/26_120.png"
   },
   {
     "id": 241461,
     "name": "Ferran Torres",
-    "club": "Paris SG",
+    "club": "PSG",
     "position": "ATA",
     "positions": [
       "ATA",
@@ -2609,7 +2718,8 @@ module.exports = [
       "vision": 79,
       "strength": 76,
       "reflexes": 12
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/241/461/26_120.png"
   },
   {
     "id": 241637,
@@ -2634,12 +2744,13 @@ module.exports = [
       "vision": 81,
       "strength": 82,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/241/637/26_120.png"
   },
   {
     "id": 243014,
     "name": "Bryan Mbeumo",
-    "club": "Man Utd",
+    "club": "Manchester United",
     "position": "PD",
     "positions": [
       "PD",
@@ -2658,7 +2769,8 @@ module.exports = [
       "vision": 79,
       "strength": 71,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/243/014/26_120.png"
   },
   {
     "id": 243812,
@@ -2683,7 +2795,8 @@ module.exports = [
       "vision": 83,
       "strength": 59,
       "reflexes": 5
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/243/812/26_120.png"
   },
   {
     "id": 244260,
@@ -2707,7 +2820,8 @@ module.exports = [
       "vision": 85,
       "strength": 56,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/244/260/26_120.png"
   },
   {
     "id": 246420,
@@ -2731,7 +2845,8 @@ module.exports = [
       "vision": 83,
       "strength": 76,
       "reflexes": 12
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/246/420/26_120.png"
   },
   {
     "id": 248148,
@@ -2755,7 +2870,8 @@ module.exports = [
       "vision": 84,
       "strength": 67,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/248/148/26_120.png"
   },
   {
     "id": 251805,
@@ -2781,7 +2897,8 @@ module.exports = [
       "vision": 77,
       "strength": 77,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/251/805/26_120.png"
   },
   {
     "id": 254243,
@@ -2805,7 +2922,8 @@ module.exports = [
       "vision": 84,
       "strength": 69,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/254/243/26_120.png"
   },
   {
     "id": 256197,
@@ -2829,7 +2947,8 @@ module.exports = [
       "vision": 65,
       "strength": 77,
       "reflexes": 9
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/256/197/26_120.png"
   },
   {
     "id": 256516,
@@ -2852,7 +2971,8 @@ module.exports = [
       "vision": 81,
       "strength": 61,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/256/516/26_120.png"
   },
   {
     "id": 260247,
@@ -2876,7 +2996,8 @@ module.exports = [
       "vision": 86,
       "strength": 77,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/260/247/26_120.png"
   },
   {
     "id": 277846,
@@ -2900,7 +3021,8 @@ module.exports = [
       "vision": 80,
       "strength": 71,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/277/846/26_120.png"
   },
   {
     "id": 277954,
@@ -2925,7 +3047,8 @@ module.exports = [
       "vision": 80,
       "strength": 71,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/277/954/26_120.png"
   },
   {
     "id": 193080,
@@ -2948,7 +3071,8 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 85
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/193/080/26_120.png"
   },
   {
     "id": 197781,
@@ -2972,7 +3096,8 @@ module.exports = [
       "vision": 88,
       "strength": 55,
       "reflexes": 6
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/197/781/26_120.png"
   },
   {
     "id": 204638,
@@ -2995,7 +3120,8 @@ module.exports = [
       "vision": 44,
       "strength": 85,
       "reflexes": 6
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/204/638/26_120.png"
   },
   {
     "id": 205452,
@@ -3018,7 +3144,8 @@ module.exports = [
       "vision": 61,
       "strength": 89,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/205/452/26_120.png"
   },
   {
     "id": 206113,
@@ -3043,7 +3170,8 @@ module.exports = [
       "vision": 82,
       "strength": 68,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/206/113/26_120.png"
   },
   {
     "id": 207862,
@@ -3066,7 +3194,8 @@ module.exports = [
       "vision": 71,
       "strength": 84,
       "reflexes": 10
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/207/862/26_120.png"
   },
   {
     "id": 210514,
@@ -3092,7 +3221,8 @@ module.exports = [
       "vision": 85,
       "strength": 65,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/210/514/26_120.png"
   },
   {
     "id": 210881,
@@ -3117,7 +3247,8 @@ module.exports = [
       "vision": 82,
       "strength": 79,
       "reflexes": 12
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/210/881/26_120.png"
   },
   {
     "id": 216435,
@@ -3141,7 +3272,8 @@ module.exports = [
       "vision": 82,
       "strength": 46,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/216/435/26_120.png"
   },
   {
     "id": 216549,
@@ -3165,7 +3297,8 @@ module.exports = [
       "vision": 73,
       "strength": 90,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/216/549/26_120.png"
   },
   {
     "id": 224371,
@@ -3189,12 +3322,13 @@ module.exports = [
       "vision": 79,
       "strength": 66,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/224/371/26_120.png"
   },
   {
     "id": 224987,
     "name": "Ivan Provedel",
-    "club": "Lombardia FC",
+    "club": "Inter de Milão",
     "position": "GOL",
     "positions": [
       "GOL"
@@ -3212,7 +3346,8 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 86
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/224/987/26_120.png"
   },
   {
     "id": 225193,
@@ -3236,7 +3371,8 @@ module.exports = [
       "vision": 81,
       "strength": 78,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/225/193/26_120.png"
   },
   {
     "id": 227647,
@@ -3260,12 +3396,13 @@ module.exports = [
       "vision": 77,
       "strength": 68,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/227/647/26_120.png"
   },
   {
     "id": 227796,
     "name": "Christian Pulisic",
-    "club": "Milano FC",
+    "club": "Milan",
     "position": "MAT",
     "positions": [
       "MAT",
@@ -3285,12 +3422,13 @@ module.exports = [
       "vision": 80,
       "strength": 51,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/227/796/26_120.png"
   },
   {
     "id": 229237,
     "name": "Manuel Akanji",
-    "club": "Lombardia FC",
+    "club": "Inter de Milão",
     "position": "ZAG",
     "positions": [
       "ZAG"
@@ -3308,7 +3446,8 @@ module.exports = [
       "vision": 65,
       "strength": 84,
       "reflexes": 9
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/229/237/26_120.png"
   },
   {
     "id": 230899,
@@ -3333,7 +3472,8 @@ module.exports = [
       "vision": 80,
       "strength": 63,
       "reflexes": 6
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/230/899/26_120.png"
   },
   {
     "id": 231447,
@@ -3356,7 +3496,8 @@ module.exports = [
       "vision": 75,
       "strength": 66,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/231/447/26_120.png"
   },
   {
     "id": 231521,
@@ -3380,7 +3521,8 @@ module.exports = [
       "vision": 83,
       "strength": 67,
       "reflexes": 6
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/231/521/26_120.png"
   },
   {
     "id": 233096,
@@ -3404,7 +3546,8 @@ module.exports = [
       "vision": 69,
       "strength": 86,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/233/096/26_120.png"
   },
   {
     "id": 234236,
@@ -3427,7 +3570,8 @@ module.exports = [
       "vision": 75,
       "strength": 86,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/234/236/26_120.png"
   },
   {
     "id": 236015,
@@ -3450,7 +3594,8 @@ module.exports = [
       "vision": 85,
       "strength": 67,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/236/015/26_120.png"
   },
   {
     "id": 236403,
@@ -3473,7 +3618,8 @@ module.exports = [
       "vision": 64,
       "strength": 82,
       "reflexes": 8
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/236/403/26_120.png"
   },
   {
     "id": 236703,
@@ -3497,7 +3643,8 @@ module.exports = [
       "vision": 80,
       "strength": 77,
       "reflexes": 6
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/236/703/26_120.png"
   },
   {
     "id": 237086,
@@ -3520,12 +3667,13 @@ module.exports = [
       "vision": 57,
       "strength": 85,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/237/086/26_120.png"
   },
   {
     "id": 240225,
     "name": "Matvey Safonov",
-    "club": "Paris SG",
+    "club": "PSG",
     "position": "GOL",
     "positions": [
       "GOL"
@@ -3543,12 +3691,13 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 86
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/240/225/26_120.png"
   },
   {
     "id": 241721,
     "name": "Rafael Leão",
-    "club": "Milano FC",
+    "club": "Milan",
     "position": "PE",
     "positions": [
       "PE",
@@ -3568,12 +3717,13 @@ module.exports = [
       "vision": 79,
       "strength": 77,
       "reflexes": 9
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/241/721/26_120.png"
   },
   {
     "id": 243576,
     "name": "Pedro Porro",
-    "club": "Spurs",
+    "club": "Tottenham",
     "position": "LD",
     "positions": [
       "LD",
@@ -3592,7 +3742,8 @@ module.exports = [
       "vision": 80,
       "strength": 66,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/243/576/26_120.png"
   },
   {
     "id": 244263,
@@ -3615,7 +3766,8 @@ module.exports = [
       "vision": 48,
       "strength": 83,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/244/263/26_120.png"
   },
   {
     "id": 244669,
@@ -3639,7 +3791,8 @@ module.exports = [
       "vision": 82,
       "strength": 81,
       "reflexes": 6
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/244/669/26_120.png"
   },
   {
     "id": 247103,
@@ -3663,7 +3816,8 @@ module.exports = [
       "vision": 72,
       "strength": 87,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/247/103/26_120.png"
   },
   {
     "id": 250959,
@@ -3687,7 +3841,8 @@ module.exports = [
       "vision": 87,
       "strength": 67,
       "reflexes": 9
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/250/959/26_120.png"
   },
   {
     "id": 252042,
@@ -3711,7 +3866,8 @@ module.exports = [
       "vision": 80,
       "strength": 75,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/252/042/26_120.png"
   },
   {
     "id": 253124,
@@ -3735,7 +3891,8 @@ module.exports = [
       "vision": 79,
       "strength": 70,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/253/124/26_120.png"
   },
   {
     "id": 257279,
@@ -3759,7 +3916,8 @@ module.exports = [
       "vision": 84,
       "strength": 60,
       "reflexes": 11
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/257/279/26_120.png"
   },
   {
     "id": 259480,
@@ -3784,7 +3942,8 @@ module.exports = [
       "vision": 81,
       "strength": 84,
       "reflexes": 15
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/259/480/26_120.png"
   },
   {
     "id": 262621,
@@ -3807,7 +3966,8 @@ module.exports = [
       "vision": null,
       "strength": null,
       "reflexes": 83
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/262/621/26_120.png"
   },
   {
     "id": 264240,
@@ -3832,7 +3992,8 @@ module.exports = [
       "vision": 83,
       "strength": 58,
       "reflexes": 13
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/264/240/26_120.png"
   },
   {
     "id": 264309,
@@ -3857,7 +4018,8 @@ module.exports = [
       "vision": 87,
       "strength": 50,
       "reflexes": 10
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/264/309/26_120.png"
   },
   {
     "id": 266127,
@@ -3880,12 +4042,13 @@ module.exports = [
       "vision": 80,
       "strength": 64,
       "reflexes": 14
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/266/127/26_120.png"
   },
   {
     "id": 270673,
     "name": "Warren Zaïre-Emery",
-    "club": "Paris SG",
+    "club": "PSG",
     "position": "MAT",
     "positions": [
       "MAT",
@@ -3906,7 +4069,8 @@ module.exports = [
       "vision": 79,
       "strength": 85,
       "reflexes": 15
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/270/673/26_120.png"
   },
   {
     "id": 272449,
@@ -3930,7 +4094,8 @@ module.exports = [
       "vision": 81,
       "strength": 73,
       "reflexes": 10
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/272/449/26_120.png"
   },
   {
     "id": 275298,
@@ -3954,7 +4119,8 @@ module.exports = [
       "vision": 84,
       "strength": 77,
       "reflexes": 7
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/275/298/26_120.png"
   },
   {
     "id": 277427,
@@ -3979,6 +4145,843 @@ module.exports = [
       "vision": 77,
       "strength": 81,
       "reflexes": 12
-    }
+    },
+    "photo": "https://cdn.sofifa.net/players/277/427/26_120.png"
+  },
+  {
+    "id": 900001,
+    "name": "Mohamed Salah",
+    "club": "Liverpool",
+    "position": "PD",
+    "positions": [
+      "PD",
+      "ATA"
+    ],
+    "overall": 88,
+    "attributes": {
+      "pace": 95,
+      "shooting": 87,
+      "passing": 84,
+      "dribbling": 92,
+      "defending": 48,
+      "physical": 76,
+      "goalkeeping": 18,
+      "finishing": 87,
+      "vision": 84,
+      "strength": 76,
+      "reflexes": 18
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900002,
+    "name": "Robert Lewandowski",
+    "club": "Barcelona",
+    "position": "ATA",
+    "positions": [
+      "ATA"
+    ],
+    "overall": 85,
+    "attributes": {
+      "pace": 85,
+      "shooting": 89,
+      "passing": 75,
+      "dribbling": 82,
+      "defending": 45,
+      "physical": 81,
+      "goalkeeping": 15,
+      "finishing": 89,
+      "vision": 75,
+      "strength": 81,
+      "reflexes": 15
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900003,
+    "name": "Anthony Gordon",
+    "club": "Newcastle United",
+    "position": "PE",
+    "positions": [
+      "PE",
+      "PD"
+    ],
+    "overall": 83,
+    "attributes": {
+      "pace": 90,
+      "shooting": 82,
+      "passing": 79,
+      "dribbling": 87,
+      "defending": 43,
+      "physical": 71,
+      "goalkeeping": 13,
+      "finishing": 82,
+      "vision": 79,
+      "strength": 71,
+      "reflexes": 13
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900004,
+    "name": "Ollie Watkins",
+    "club": "Aston Villa",
+    "position": "ATA",
+    "positions": [
+      "ATA"
+    ],
+    "overall": 84,
+    "attributes": {
+      "pace": 84,
+      "shooting": 88,
+      "passing": 74,
+      "dribbling": 81,
+      "defending": 44,
+      "physical": 80,
+      "goalkeeping": 14,
+      "finishing": 88,
+      "vision": 74,
+      "strength": 80,
+      "reflexes": 14
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900005,
+    "name": "James Maddison",
+    "club": "Tottenham",
+    "position": "MAT",
+    "positions": [
+      "MAT"
+    ],
+    "overall": 84,
+    "attributes": {
+      "pace": 76,
+      "shooting": 81,
+      "passing": 87,
+      "dribbling": 86,
+      "defending": 62,
+      "physical": 72,
+      "goalkeeping": 14,
+      "finishing": 81,
+      "vision": 87,
+      "strength": 72,
+      "reflexes": 14
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900006,
+    "name": "Dani Carvajal",
+    "club": "Real Madrid",
+    "position": "LD",
+    "positions": [
+      "LD"
+    ],
+    "overall": 84,
+    "attributes": {
+      "pace": 89,
+      "shooting": 66,
+      "passing": 81,
+      "dribbling": 81,
+      "defending": 83,
+      "physical": 79,
+      "goalkeeping": 14,
+      "finishing": 66,
+      "vision": 81,
+      "strength": 79,
+      "reflexes": 14
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900007,
+    "name": "Andy Robertson",
+    "club": "Liverpool",
+    "position": "LE",
+    "positions": [
+      "LE"
+    ],
+    "overall": 83,
+    "attributes": {
+      "pace": 88,
+      "shooting": 65,
+      "passing": 80,
+      "dribbling": 80,
+      "defending": 82,
+      "physical": 78,
+      "goalkeeping": 13,
+      "finishing": 65,
+      "vision": 80,
+      "strength": 78,
+      "reflexes": 13
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900008,
+    "name": "Harry Maguire",
+    "club": "Manchester United",
+    "position": "ZAG",
+    "positions": [
+      "ZAG"
+    ],
+    "overall": 83,
+    "attributes": {
+      "pace": 74,
+      "shooting": 45,
+      "passing": 68,
+      "dribbling": 68,
+      "defending": 85,
+      "physical": 84,
+      "goalkeeping": 13,
+      "finishing": 45,
+      "vision": 68,
+      "strength": 84,
+      "reflexes": 13
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900009,
+    "name": "Neymar",
+    "club": "Santos",
+    "position": "MAT",
+    "positions": [
+      "MAT",
+      "PE",
+      "ATA"
+    ],
+    "overall": 86,
+    "attributes": {
+      "pace": 78,
+      "shooting": 83,
+      "passing": 89,
+      "dribbling": 88,
+      "defending": 64,
+      "physical": 74,
+      "goalkeeping": 16,
+      "finishing": 83,
+      "vision": 89,
+      "strength": 74,
+      "reflexes": 16
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900010,
+    "name": "Gustavo Gómez",
+    "club": "Palmeiras",
+    "position": "ZAG",
+    "positions": [
+      "ZAG"
+    ],
+    "overall": 84,
+    "attributes": {
+      "pace": 75,
+      "shooting": 46,
+      "passing": 69,
+      "dribbling": 69,
+      "defending": 86,
+      "physical": 85,
+      "goalkeeping": 14,
+      "finishing": 46,
+      "vision": 69,
+      "strength": 85,
+      "reflexes": 14
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900011,
+    "name": "Weverton",
+    "club": "Grêmio",
+    "position": "GOL",
+    "positions": [
+      "GOL"
+    ],
+    "overall": 82,
+    "attributes": {
+      "pace": null,
+      "shooting": null,
+      "passing": null,
+      "dribbling": null,
+      "defending": null,
+      "physical": 77,
+      "goalkeeping": 82,
+      "finishing": null,
+      "vision": null,
+      "strength": 77,
+      "reflexes": 82
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900012,
+    "name": "Arrascaeta",
+    "club": "Flamengo",
+    "position": "MAT",
+    "positions": [
+      "MAT"
+    ],
+    "overall": 85,
+    "attributes": {
+      "pace": 77,
+      "shooting": 82,
+      "passing": 88,
+      "dribbling": 87,
+      "defending": 63,
+      "physical": 73,
+      "goalkeeping": 15,
+      "finishing": 82,
+      "vision": 88,
+      "strength": 73,
+      "reflexes": 15
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900013,
+    "name": "Pedro",
+    "club": "Flamengo",
+    "position": "ATA",
+    "positions": [
+      "ATA"
+    ],
+    "overall": 83,
+    "attributes": {
+      "pace": 83,
+      "shooting": 87,
+      "passing": 73,
+      "dribbling": 80,
+      "defending": 43,
+      "physical": 79,
+      "goalkeeping": 13,
+      "finishing": 87,
+      "vision": 73,
+      "strength": 79,
+      "reflexes": 13
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900014,
+    "name": "Bruno Henrique",
+    "club": "Flamengo",
+    "position": "PE",
+    "positions": [
+      "PE",
+      "ATA"
+    ],
+    "overall": 81,
+    "attributes": {
+      "pace": 88,
+      "shooting": 80,
+      "passing": 77,
+      "dribbling": 85,
+      "defending": 41,
+      "physical": 69,
+      "goalkeeping": 11,
+      "finishing": 80,
+      "vision": 77,
+      "strength": 69,
+      "reflexes": 11
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900015,
+    "name": "Gerson",
+    "club": "Cruzeiro",
+    "position": "MAT",
+    "positions": [
+      "MAT",
+      "VOL"
+    ],
+    "overall": 83,
+    "attributes": {
+      "pace": 75,
+      "shooting": 80,
+      "passing": 86,
+      "dribbling": 85,
+      "defending": 61,
+      "physical": 71,
+      "goalkeeping": 13,
+      "finishing": 80,
+      "vision": 86,
+      "strength": 71,
+      "reflexes": 13
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900016,
+    "name": "Matheus Pereira",
+    "club": "Cruzeiro",
+    "position": "MAT",
+    "positions": [
+      "MAT"
+    ],
+    "overall": 83,
+    "attributes": {
+      "pace": 75,
+      "shooting": 80,
+      "passing": 86,
+      "dribbling": 85,
+      "defending": 61,
+      "physical": 71,
+      "goalkeeping": 13,
+      "finishing": 80,
+      "vision": 86,
+      "strength": 71,
+      "reflexes": 13
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900017,
+    "name": "Kaio Jorge",
+    "club": "Cruzeiro",
+    "position": "ATA",
+    "positions": [
+      "ATA"
+    ],
+    "overall": 82,
+    "attributes": {
+      "pace": 82,
+      "shooting": 86,
+      "passing": 72,
+      "dribbling": 79,
+      "defending": 42,
+      "physical": 78,
+      "goalkeeping": 12,
+      "finishing": 86,
+      "vision": 72,
+      "strength": 78,
+      "reflexes": 12
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900018,
+    "name": "Hulk",
+    "club": "Atlético-MG",
+    "position": "ATA",
+    "positions": [
+      "ATA",
+      "PD"
+    ],
+    "overall": 83,
+    "attributes": {
+      "pace": 83,
+      "shooting": 87,
+      "passing": 73,
+      "dribbling": 80,
+      "defending": 43,
+      "physical": 79,
+      "goalkeeping": 13,
+      "finishing": 87,
+      "vision": 73,
+      "strength": 79,
+      "reflexes": 13
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900019,
+    "name": "Guilherme Arana",
+    "club": "Atlético-MG",
+    "position": "LE",
+    "positions": [
+      "LE"
+    ],
+    "overall": 81,
+    "attributes": {
+      "pace": 86,
+      "shooting": 63,
+      "passing": 78,
+      "dribbling": 78,
+      "defending": 80,
+      "physical": 76,
+      "goalkeeping": 11,
+      "finishing": 63,
+      "vision": 78,
+      "strength": 76,
+      "reflexes": 11
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900020,
+    "name": "Alan Patrick",
+    "club": "Internacional",
+    "position": "MAT",
+    "positions": [
+      "MAT"
+    ],
+    "overall": 83,
+    "attributes": {
+      "pace": 75,
+      "shooting": 80,
+      "passing": 86,
+      "dribbling": 85,
+      "defending": 61,
+      "physical": 71,
+      "goalkeeping": 13,
+      "finishing": 80,
+      "vision": 86,
+      "strength": 71,
+      "reflexes": 13
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900021,
+    "name": "Rafael Borré",
+    "club": "Internacional",
+    "position": "ATA",
+    "positions": [
+      "ATA"
+    ],
+    "overall": 80,
+    "attributes": {
+      "pace": 80,
+      "shooting": 84,
+      "passing": 70,
+      "dribbling": 77,
+      "defending": 40,
+      "physical": 76,
+      "goalkeeping": 10,
+      "finishing": 84,
+      "vision": 70,
+      "strength": 76,
+      "reflexes": 10
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900022,
+    "name": "Luciano Acosta",
+    "club": "Fluminense",
+    "position": "MAT",
+    "positions": [
+      "MAT"
+    ],
+    "overall": 82,
+    "attributes": {
+      "pace": 74,
+      "shooting": 79,
+      "passing": 85,
+      "dribbling": 84,
+      "defending": 60,
+      "physical": 70,
+      "goalkeeping": 12,
+      "finishing": 79,
+      "vision": 85,
+      "strength": 70,
+      "reflexes": 12
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900023,
+    "name": "Thiago Silva",
+    "club": "Fluminense",
+    "position": "ZAG",
+    "positions": [
+      "ZAG"
+    ],
+    "overall": 83,
+    "attributes": {
+      "pace": 74,
+      "shooting": 45,
+      "passing": 68,
+      "dribbling": 68,
+      "defending": 85,
+      "physical": 84,
+      "goalkeeping": 13,
+      "finishing": 45,
+      "vision": 68,
+      "strength": 84,
+      "reflexes": 13
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900024,
+    "name": "Fábio",
+    "club": "Fluminense",
+    "position": "GOL",
+    "positions": [
+      "GOL"
+    ],
+    "overall": 81,
+    "attributes": {
+      "pace": null,
+      "shooting": null,
+      "passing": null,
+      "dribbling": null,
+      "defending": null,
+      "physical": 76,
+      "goalkeeping": 81,
+      "finishing": null,
+      "vision": null,
+      "strength": 76,
+      "reflexes": 81
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900025,
+    "name": "Jhon Arias",
+    "club": "Palmeiras",
+    "position": "PD",
+    "positions": [
+      "PD",
+      "MAT"
+    ],
+    "overall": 83,
+    "attributes": {
+      "pace": 90,
+      "shooting": 82,
+      "passing": 79,
+      "dribbling": 87,
+      "defending": 43,
+      "physical": 71,
+      "goalkeeping": 13,
+      "finishing": 82,
+      "vision": 79,
+      "strength": 71,
+      "reflexes": 13
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900026,
+    "name": "Raphael Veiga",
+    "club": "Palmeiras",
+    "position": "MAT",
+    "positions": [
+      "MAT"
+    ],
+    "overall": 83,
+    "attributes": {
+      "pace": 75,
+      "shooting": 80,
+      "passing": 86,
+      "dribbling": 85,
+      "defending": 61,
+      "physical": 71,
+      "goalkeeping": 13,
+      "finishing": 80,
+      "vision": 86,
+      "strength": 71,
+      "reflexes": 13
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900027,
+    "name": "Vitor Roque",
+    "club": "Palmeiras",
+    "position": "ATA",
+    "positions": [
+      "ATA"
+    ],
+    "overall": 82,
+    "attributes": {
+      "pace": 82,
+      "shooting": 86,
+      "passing": 72,
+      "dribbling": 79,
+      "defending": 42,
+      "physical": 78,
+      "goalkeeping": 12,
+      "finishing": 86,
+      "vision": 72,
+      "strength": 78,
+      "reflexes": 12
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900028,
+    "name": "Paulinho",
+    "club": "Palmeiras",
+    "position": "PE",
+    "positions": [
+      "PE",
+      "ATA"
+    ],
+    "overall": 81,
+    "attributes": {
+      "pace": 88,
+      "shooting": 80,
+      "passing": 77,
+      "dribbling": 85,
+      "defending": 41,
+      "physical": 69,
+      "goalkeeping": 11,
+      "finishing": 80,
+      "vision": 77,
+      "strength": 69,
+      "reflexes": 11
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900029,
+    "name": "Memphis Depay",
+    "club": "Corinthians",
+    "position": "ATA",
+    "positions": [
+      "ATA",
+      "PE"
+    ],
+    "overall": 84,
+    "attributes": {
+      "pace": 84,
+      "shooting": 88,
+      "passing": 74,
+      "dribbling": 81,
+      "defending": 44,
+      "physical": 80,
+      "goalkeeping": 14,
+      "finishing": 88,
+      "vision": 74,
+      "strength": 80,
+      "reflexes": 14
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900030,
+    "name": "Yuri Alberto",
+    "club": "Corinthians",
+    "position": "ATA",
+    "positions": [
+      "ATA"
+    ],
+    "overall": 82,
+    "attributes": {
+      "pace": 82,
+      "shooting": 86,
+      "passing": 72,
+      "dribbling": 79,
+      "defending": 42,
+      "physical": 78,
+      "goalkeeping": 12,
+      "finishing": 86,
+      "vision": 72,
+      "strength": 78,
+      "reflexes": 12
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900031,
+    "name": "Rodrigo Garro",
+    "club": "Corinthians",
+    "position": "MAT",
+    "positions": [
+      "MAT"
+    ],
+    "overall": 83,
+    "attributes": {
+      "pace": 75,
+      "shooting": 80,
+      "passing": 86,
+      "dribbling": 85,
+      "defending": 61,
+      "physical": 71,
+      "goalkeeping": 13,
+      "finishing": 80,
+      "vision": 86,
+      "strength": 71,
+      "reflexes": 13
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900032,
+    "name": "Lucas Moura",
+    "club": "São Paulo",
+    "position": "MAT",
+    "positions": [
+      "MAT",
+      "PD"
+    ],
+    "overall": 83,
+    "attributes": {
+      "pace": 75,
+      "shooting": 80,
+      "passing": 86,
+      "dribbling": 85,
+      "defending": 61,
+      "physical": 71,
+      "goalkeeping": 13,
+      "finishing": 80,
+      "vision": 86,
+      "strength": 71,
+      "reflexes": 13
+    },
+    "photo": null,
+    "provisional": true
+  },
+  {
+    "id": 900033,
+    "name": "Oscar",
+    "club": "São Paulo",
+    "position": "MAT",
+    "positions": [
+      "MAT"
+    ],
+    "overall": 82,
+    "attributes": {
+      "pace": 74,
+      "shooting": 79,
+      "passing": 85,
+      "dribbling": 84,
+      "defending": 60,
+      "physical": 70,
+      "goalkeeping": 12,
+      "finishing": 79,
+      "vision": 85,
+      "strength": 70,
+      "reflexes": 12
+    },
+    "photo": null,
+    "provisional": true
   }
 ];
