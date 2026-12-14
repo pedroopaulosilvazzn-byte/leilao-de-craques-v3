@@ -1,103 +1,159 @@
-const personalities = [
-  "strategist",
-  "economic",
-  "aggressive",
-  "galactic",
-  "defensive",
-  "offensive"
+const COACHES = [
+  { name: "Pep Guardiola", personality: "strategist" },
+  { name: "Carlo Ancelotti", personality: "strategist" },
+  { name: "José Mourinho", personality: "defensive" },
+  { name: "Jürgen Klopp", personality: "aggressive" },
+  { name: "Diego Simeone", personality: "defensive" },
+  { name: "Abel Ferreira", personality: "economic" },
+  { name: "Jorge Jesus", personality: "offensive" },
+  { name: "Luis Enrique", personality: "aggressive" },
+  { name: "Renato Gaúcho", personality: "galactic" },
+  { name: "Xabi Alonso", personality: "strategist" },
+  { name: "Unai Emery", personality: "economic" },
+  { name: "Marcelo Bielsa", personality: "offensive" }
 ];
 
-function createBot(number, difficulty = "hard") {
+const FORMATIONS = {
+  strategist: "2-1-1",
+  economic: "2-2",
+  aggressive: "1-1-2",
+  galactic: "1-3",
+  defensive: "3-1",
+  offensive: "1-3"
+};
+
+function createBot(number, difficulty = "hard", usedNames = []) {
+  const available = COACHES.filter(
+    c => !usedNames.includes(c.name)
+  );
+
+  const coach = usedNames.length
+    ? available[Math.floor(Math.random() * available.length)]
+    : COACHES[(number - 1) % COACHES.length];
+
+  const selected = coach || COACHES[0];
+
   return {
     id: "bot-" + Date.now() + "-" + number,
-    name: "Bot " + number,
+    name: selected.name,
     bot: true,
     balance: 100,
     squad: [],
     difficulty,
-    personality: personalities[(number - 1) % personalities.length]
+    personality: selected.personality,
+    formation: FORMATIONS[selected.personality],
+    tactic: "balanced"
   };
 }
 
 function getRole(position) {
-  const p = String(position).toUpperCase();
+  const p = String(position || "")
+    .toUpperCase().trim();
 
-  if (["GOL", "GK"].includes(p)) return "GK";
-  if (["ZAG", "LE", "LD", "CB", "LB", "RB"].includes(p)) return "DEF";
-  if (["VOL", "MAT", "MC", "MEI", "CDM", "CM", "CAM"].includes(p)) return "MID";
+  if (["GK", "GOL"].includes(p)) {
+    return "GK";
+  }
+
+  if ([
+    "CB", "LB", "RB", "LWB", "RWB",
+    "ZAG", "LE", "LD"
+  ].includes(p)) {
+    return "DEF";
+  }
+
+  if ([
+    "CM", "CAM", "CDM", "MC", "MAT",
+    "VOL", "MEI", "LM", "RM", "ME", "MD"
+  ].includes(p)) {
+    return "MID";
+  }
 
   return "ATT";
 }
 
 function getMaxBid(bot, player, remainingPlayers = []) {
-  const squad = bot.squad || [];
-  const slots = 5 - squad.length;
+  const slots = 5 - bot.squad.length;
 
-  if (slots <= 0 || bot.balance <= 0) return 0;
+  if (slots <= 0) return 0;
 
   const role = getRole(player.position);
-  const roles = squad.map(p => getRole(p.position));
+
+  const roles = bot.squad.map(
+    p => getRole(p.position)
+  );
 
   const hasKeeper = roles.includes("GK");
 
   if (role === "GK" && hasKeeper) return 0;
-  if (slots === 1 && !hasKeeper && role !== "GK") return 0;
 
-  const reserve = (slots - 1) * 3;
+  if (slots === 1 && !hasKeeper && role !== "GK") {
+    return 0;
+  }
+
+  const reserve = 3 * (slots - 1);
+
   const available = bot.balance - reserve;
 
-  if (available <= 0) return 0;
+  if (available < 1) return 0;
 
   const overall = Number(player.overall) || 80;
 
   let value = 8 + Math.max(0, overall - 75) * 1.5;
 
-  // Prioriza posições que faltam.
-  if (!roles.includes(role)) value *= 1.25;
-  else value *= 0.75;
+  if (!roles.includes(role)) {
+    value *= 1.25;
+  } else {
+    value *= 0.75;
+  }
 
-  // Personalidades.
   switch (bot.personality) {
     case "economic":
-      value *= 0.8;
+      value *= 0.80;
       break;
 
     case "aggressive":
-      value *= 1.25;
+      value *= 1.15;
       break;
 
     case "galactic":
-      value *= overall >= 88 ? 1.4 : 0.8;
+      value *= overall >= 88 ? 1.40 : 0.85;
       break;
 
     case "defensive":
-      value *= role === "DEF" || role === "GK" ? 1.25 : 0.9;
+      value *= role === "DEF" || role === "GK"
+        ? 1.35 : 0.85;
       break;
 
     case "offensive":
-      value *= role === "ATT" ? 1.3 : 0.9;
+      value *= role === "ATT" || role === "MID"
+        ? 1.30 : 0.85;
+      break;
+
+    case "strategist":
+      value *= !roles.includes(role)
+        ? 1.15 : 0.90;
       break;
   }
 
-  // Analisa oportunidades futuras.
   const alternatives = remainingPlayers.filter(p =>
     getRole(p.position) === role &&
-    Number(p.overall) >= overall
-  );
+    Number(p.overall) >= overall - 2
+  ).length;
 
-  if (alternatives.length > 4) value *= 0.85;
-
-  if (role === "GK" && !hasKeeper) {
-    value *= 1.15;
+  if (alternatives > 4) {
+    value *= 0.85;
   }
 
-  // Níveis de dificuldade.
+  if (!hasKeeper && role === "GK") {
+    value *= 1.20;
+  }
+
   if (bot.difficulty === "easy") {
-    value *= 0.65 + Math.random() * 0.7;
+    value *= 0.65 + Math.random() * 0.70;
   }
 
   if (bot.difficulty === "normal") {
-    value *= 0.9 + Math.random() * 0.2;
+    value *= 0.90 + Math.random() * 0.20;
   }
 
   if (bot.difficulty === "legendary") {
@@ -114,8 +170,13 @@ function getMaxBid(bot, player, remainingPlayers = []) {
   );
 }
 
-function decideBid(bot, player, currentBid, remainingPlayers) {
-  const maxBid = getMaxBid(
+function decideBid(
+  bot,
+  player,
+  currentBid,
+  remainingPlayers = []
+) {
+  const maximum = getMaxBid(
     bot,
     player,
     remainingPlayers
@@ -123,30 +184,50 @@ function decideBid(bot, player, currentBid, remainingPlayers) {
 
   const nextBid = currentBid + 1;
 
-  if (nextBid > maxBid) {
+  if (nextBid > maximum) {
     return { action: "pass" };
   }
 
-  let bid = nextBid;
+  let amount = nextBid;
 
   if (
     bot.personality === "aggressive" &&
-    maxBid >= currentBid + 5 &&
-    Math.random() < 0.3
+    Math.random() < 0.30
   ) {
-    bid = currentBid + 5;
+    amount = Math.min(currentBid + 5, maximum);
+  }
+
+  if (
+    bot.personality === "galactic" &&
+    Number(player.overall) >= 88 &&
+    Math.random() < 0.25
+  ) {
+    amount = Math.min(currentBid + 5, maximum);
   }
 
   return {
     action: "bid",
-    amount: bid
+    amount
   };
 }
 
 function reactionTime(bot) {
-  return bot.difficulty === "legendary"
-    ? 700 + Math.random() * 1500
-    : 1200 + Math.random() * 2800;
+  switch (bot.difficulty) {
+    case "easy":
+      return 1200 + Math.random() * 1400;
+
+    case "normal":
+      return 900 + Math.random() * 1300;
+
+    case "hard":
+      return 600 + Math.random() * 1200;
+
+    case "legendary":
+      return 350 + Math.random() * 1000;
+
+    default:
+      return 900 + Math.random() * 1000;
+  }
 }
 
 module.exports = {
