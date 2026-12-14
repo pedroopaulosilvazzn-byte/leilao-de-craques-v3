@@ -322,13 +322,14 @@ summary{cursor:pointer}
  .rivals{grid-template-columns:repeat(2,1fr)}
  .card{padding:8px}
 }
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.scoreboard{text-align:center;background:#124b31;color:white;padding:20px;border-radius:12px}.scoreboard h2{font-size:36px;margin:8px}.tactics{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0}.tactics .active{background:var(--yellow);color:#193b29}.livefield{position:relative;height:180px;background:repeating-linear-gradient(90deg,#23834d 0 10%,#288e54 10% 20%);border:8px solid #fff;border-radius:12px;overflow:hidden}.livefield:before{content:"";position:absolute;inset:8px;border:1px solid #fff8}.livefield:after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid #fff8}.ball{position:absolute;z-index:2;transition:left .6s,top .6s;font-size:20px}.dot{position:absolute;width:15px;height:15px;border-radius:50%;background:#fff;border:2px solid #174b32}.dot.away{background:#f6d34b}.slot img{width:100%;height:100%;object-fit:cover;border-radius:50%}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;text-align:center;border-bottom:1px solid var(--border)}td:first-child,th:first-child{text-align:left}.qualified{background:#e8f2eb}.feed{max-height:220px;overflow:auto}.feed div{padding:7px;border-bottom:1px solid var(--border)}.goalEvent{color:#176b40;font-weight:bold}.lineupEditor select{font-size:13px;padding:7px}.lineupEditor label{display:block;font-size:12px}.champion{text-align:center;padding:25px;background:#fff4c7;border-radius:12px}.champion h1{font-size:30px}@media(max-width:700px){.matchgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
  <span>⚽ LEILÃO DE CRAQUES</span>
- <small>V3 • Online</small>
+ <small>V3.1 • Online</small>
 </header>
 
 <main>
@@ -376,12 +377,12 @@ summary{cursor:pointer}
    <h3>Meu elenco</h3>
    <p id="squadCount"></p>
    <div id="myPitch"></div>
-   <div id="mySquad"></div>
+   <div id="mySquad"></div><div id="auctionEditor" class="lineupEditor"></div>
   </section>
 
   <section class="card auction" id="auctionPanel">
    <small>CRAQUE NA PRAÇA</small>
-   <div id="timer" class="timer">15</div>
+   <div id="timer" class="timer">10</div>
    <img id="photo" class="portrait hidden" alt="Jogador">
    <div id="avatar" class="avatar">👤</div>
    <span id="overall" class="overall"></span>
@@ -439,7 +440,8 @@ summary{cursor:pointer}
  <button class="full" onclick="location.reload()">Voltar ao início</button>
 </section>
 
-</main>
+<section id="lineupScreen" class="card hidden"><h2>Prepare sua escalação</h2><p id="lineupClock"></p><div class="matchgrid"><div id="lineupPitch"></div><div><div id="finalEditor" class="lineupEditor"></div><div id="recovery"></div><button id="startChamp" class="full yellow" onclick="socket.emit('startChampionship')">Iniciar campeonato agora</button></div></div></section>
+<section id="competition" class="hidden"><div id="championBox"></div><div class="card"><h2 id="phaseTitle"></h2><p id="phaseInfo"></p><div class="scoreboard" id="scoreboard"></div><div class="livefield" id="livefield"></div><small>Campo ilustrativo dos acontecimentos</small><div class="tactics" id="tactics"></div><div id="matchStats"></div><div class="feed" id="feed"></div></div><div class="matchgrid" style="margin-top:12px"><section class="card"><h3>Classificação</h3><div class="tablewrap" id="standings"></div></section><section class="card"><h3>Confrontos e resultados</h3><div id="fixtures"></div></section></div></section></main>
 
 <script src="/socket.io/socket.io.js"></script>
 <script>
@@ -451,7 +453,7 @@ let room = null;
 let errorTimer;
 
 function show(id){
- ["home","lobby","game","finished"].forEach(x =>
+ ["home","lobby","game","finished","lineupScreen","competition"].forEach(x =>
   $(x).classList.toggle("hidden",x!==id)
  );
 }
@@ -505,8 +507,8 @@ function maxBid(){
 function role(position){
  const p=String(position).toUpperCase();
  if(["GK","GOL"].includes(p))return "GK";
- if(["CB","LB","RB","ZAG","LE","LD"].includes(p))return "DEF";
- if(["CM","CAM","CDM","VOL","MAT","MC","MEI"].includes(p))return "MID";
+ if(["CB","LB","RB","LWB","RWB","ZAG","LE","LD"].includes(p))return "DEF";
+ if(["CM","CAM","CDM","VOL","MAT","MC","MEI","LM","RM","ME","MD"].includes(p))return "MID";
  return "ATT";
 }
 
@@ -557,43 +559,14 @@ function element(tag,cls,text){
  return e;
 }
 
-function pitch(squad){
- const field=element("div","pitch");
- field.append(
-  element("div","midline"),
-  element("div","circle"),
-  element("div","goal top"),
-  element("div","goal bottom")
- );
-
- const keeper=squad.find(p=>role(p.position)==="GK");
- const outfield=squad.filter(p=>role(p.position)!=="GK");
-
- const coords=[
-  [50,18],[25,43],[75,43],[50,68],[50,88]
- ];
-
- const ordered=[
-  outfield[0],outfield[1],
-  outfield[2],outfield[3],keeper
- ];
-
- coords.forEach(([x,y],i)=>{
-  const p=ordered[i];
-  const slot=element("div","slot"+(p?" filled":""));
-  slot.style.left=x+"%";
-  slot.style.top=y+"%";
-
-  slot.append(
-   element("div","shirt",p?String(p.overall):"+"),
-   element("div","slot-name",p?p.name:(i===4?"GOL":"Vazio"))
-  );
-  field.appendChild(slot);
- });
-
- return field;
-}
-
+const formations={"1-3":["DEF","ATT","ATT","ATT"],"3-1":["DEF","DEF","DEF","ATT"],"2-2":["DEF","DEF","ATT","ATT"],"2-1-1":["DEF","DEF","MID","ATT"],"1-1-2":["DEF","MID","ATT","ATT"]};
+const roleNames={DEF:"DEF",MID:"MEI",ATT:"ATA",GK:"GOL"};
+const key=p=>String(p.id??p.name);
+function roles(p){return [...new Set([p.position,...(Array.isArray(p.positions)?p.positions:typeof p.positions==="string"?p.positions.split(/[,/;]+/):[])].filter(Boolean).map(role))]}
+function slots(team){return [...(formations[team.formation]||formations["2-2"]),"GK"]}
+function autoLineup(team,formation){const types=[...formations[formation],"GK"];let best=[],score=-1;function visit(i,ids,n){if(i===5){if(n>score){best=ids;score=n}return}visit(i+1,[...ids,null],n);team.squad.forEach(p=>{if(!ids.includes(key(p))&&roles(p).includes(types[i]))visit(i+1,[...ids,key(p)],n+1)})}visit(0,[],0);return best}
+function pitch(squad,team={}){const field=element("div","pitch");field.append(element("div","midline"),element("div","circle"),element("div","goal top"),element("div","goal bottom"));const types=slots(team);const lineup=team.lineup||autoLineup({squad},team.formation&&formations[team.formation]?team.formation:"2-2");types.forEach((r,i)=>{const peers=types.map((v,j)=>v===r?j:-1).filter(j=>j>=0);const x=100*(peers.indexOf(i)+1)/(peers.length+1);const y={ATT:19,MID:43,DEF:65,GK:88}[r];const p=squad.find(p=>key(p)===lineup[i]);const slot=element("div","slot"+(p?" filled":""));slot.style.left=x+"%";slot.style.top=y+"%";slot.style.width=Math.min(42,90/peers.length)+"%";const shirt=element("div","shirt",p?String(p.overall):"+");const photo=p&&(p.photo||p.image||p.imageUrl||p.photoUrl);if(typeof photo==="string"&&/^https?:\/\//i.test(photo)){const img=element("img");img.src=photo;img.alt=p.name;img.onerror=()=>shirt.replaceChildren(document.createTextNode(String(p.overall)));shirt.replaceChildren(img)}slot.append(shirt,element("div","slot-name",p?p.name:roleNames[r]));field.append(slot)});return field}
+function editor(id,team){const root=$(id);if(!team)return;const signature=JSON.stringify([team.formation,team.lineup,team.squad.map(key)]);if(root.dataset.signature===signature)return;root.dataset.signature=signature;root.replaceChildren();const f=element("select");Object.keys(formations).forEach(v=>{const o=element("option","",v);o.value=v;f.append(o)});f.value=team.formation||"2-2";f.onchange=()=>socket.emit("setLineup",{formation:f.value,lineup:autoLineup(team,f.value)});root.append(element("label","","Formação"),f);const lineup=team.lineup||autoLineup(team,f.value);slots(team).forEach((r,i)=>{const select=element("select");const empty=element("option","","Vazio");empty.value="";select.append(empty);team.squad.filter(p=>roles(p).includes(r)).forEach(p=>{const o=element("option","",p.name);o.value=key(p);select.append(o)});select.value=lineup[i]||"";select.onchange=()=>{const next=lineup.map(v=>v===select.value?null:v);next[i]=select.value||null;socket.emit("setLineup",{formation:f.value,lineup:next})};root.append(element("label","",roleNames[r]+" "+(i+1)),select)})}
 function renderLobby(){
  show("lobby");
  $("roomCode").textContent=room.code;
@@ -619,8 +592,9 @@ function renderTeams(){
 
  $("balance").textContent="💰 "+p.balance+" moedas";
  $("squadCount").textContent=p.squad.length+"/5 jogadores";
- $("myPitch").replaceChildren(pitch(p.squad));
+ $("myPitch").replaceChildren(pitch(p.squad,p));
  $("mySquad").replaceChildren();
+ editor("auctionEditor",p);
 
  p.squad.forEach(x=>{
   $("mySquad").appendChild(element(
@@ -635,7 +609,7 @@ function renderTeams(){
   const card=element("div","rival");
   card.append(
    element("div","rival-name",(x.bot?"🤖 ":"")+x.name),
-   pitch(x.squad),
+   pitch(x.squad,x),
    element("small","",x.balance+" moedas · "+x.squad.length+"/5")
   );
   $("rivals").appendChild(card);
@@ -652,7 +626,7 @@ function renderAuction(){
  const p=a.player;
  $("round").textContent="Jogador "+room.round+" de "+room.total;
  $("playerName").textContent=p.name;
- $("playerInfo").textContent=p.position+" · "+(p.club||"");
+ $("playerInfo").textContent=(Array.isArray(p.positions)?p.positions.join(" / "):p.position)+" · "+(p.club||"");
  $("overall").textContent=p.overall+" OVR";
  $("price").textContent=a.bid+" moedas";
 
@@ -734,7 +708,7 @@ function renderFinished(){
   card.append(
    element("h3","",p.name),
    element("p","",p.balance+" moedas restantes"),
-   pitch(p.squad)
+   pitch(p.squad,p)
   );
   p.squad.forEach(x=>card.appendChild(
    element("div","player-row",x.name+" · "+x.overall)
@@ -742,6 +716,11 @@ function renderFinished(){
   $("finalTeams").appendChild(card);
  });
 }
+
+function renderLineup(){show("lineupScreen");const p=me();if(!p)return;$("lineupPitch").replaceChildren(pitch(p.squad,p));editor("finalEditor",p);$("startChamp").classList.toggle("hidden",room.host!==socket.id);$("recovery").replaceChildren(...(room.recovery||[]).filter(x=>x.team===p.name).map(x=>element("p","",x.player+" contratado por 1 moeda")));}
+const phaseNames={group:"Classificação",quarterfinal:"Quartas de final",semifinal:"Semifinal",final:"Grande final",finished:"Campeonato encerrado"};
+const tacticNames={defensive:"🛡 Defensivo",balanced:"⚖ Equilibrado",offensive:"⚔ Ofensivo",pressing:"🔥 Pressão constante"};
+function renderCompetition(){show("competition");const c=room.championship;if(!c)return;$("phaseTitle").textContent=phaseNames[c.phase]||c.phase;$("phaseInfo").textContent=c.status==="break"?"Próxima rodada em "+Math.max(0,Math.ceil((c.nextRoundAt-Date.now())/1000))+"s":c.phase==="group"?"Rodada "+(c.round+1)+" / "+c.schedule.length:"";const own=c.matches.find(m=>m.home.id===socket.id||m.away.id===socket.id);const m=own||c.matches[0];const box=$("championBox");box.replaceChildren();if(c.champion){const win=element("div","champion");win.append(element("h1","","🏆 "+c.champion.name),element("p","","Campeão do Leilão de Craques!"));const b=element("button","","Voltar ao início");b.onclick=()=>location.reload();win.append(b);box.append(win)}const score=$("scoreboard"),tactics=$("tactics"),feed=$("feed"),stats=$("matchStats"),field=$("livefield");score.replaceChildren();tactics.replaceChildren();feed.replaceChildren();stats.replaceChildren();if(m){score.append(element("div","",m.home.name+" × "+m.away.name),element("h2","",m.home.score+" : "+m.away.score),element("div","",m.minute+"’ / 90’"+(own?"":" · Assistindo")));if(m.penalties)score.append(element("div","","Pênaltis: "+m.penalties.home+" × "+m.penalties.away));const team=own&&(m.home.id===socket.id?m.home:m.away);Object.entries(tacticNames).forEach(([v,label])=>{const b=element("button",team?.tactic===v?"active":"",label);b.disabled=!team||m.status!=="playing"||c.status!=="playing";b.onclick=()=>socket.emit("changeTactic",v);tactics.append(b)});[ ["Posse","possession","%"],["Finalizações","shots",""],["No alvo","onTarget",""],["Defesas","saves",""],["Passes","passes",""] ].forEach(([label,k,suffix])=>stats.append(element("div","player-row",m.home.stats[k]+suffix+"   ·   "+label+"   ·   "+m.away.stats[k]+suffix)));m.events.forEach(e=>feed.append(element("div",e.type==="goal"?"goalEvent":"",e.minute+"’  "+e.text)));if(field.dataset.match!==m.id){field.dataset.match=m.id;field.replaceChildren();for(let side=0;side<2;side++)for(let i=0;i<5;i++){const d=element("div","dot"+(side?" away":""));d.style.left=(side?65+(i%2)*20:10+(i%2)*20)+"%";d.style.top=(12+i*16)+"%";field.append(d)}field.append(element("span","ball","⚽"))}const ball=field.querySelector(".ball");if(ball){ball.style.left=(15+(m.minute*17)%70)+"%";ball.style.top=(15+(m.minute*11)%65)+"%"}}else score.append(element("div","","Aguardando confronto"));const table=element("table");const header=element("tr");["Time","J","V","E","D","SG","PTS"].forEach(v=>header.append(element("th","",v)));table.append(header);c.table.forEach((t,i)=>{const tr=element("tr",i<c.qualifiers?"qualified":"");[t.name,t.played,t.wins,t.draws,t.losses,t.goalDifference,t.points].forEach(v=>tr.append(element("td","",String(v))));table.append(tr)});$("standings").replaceChildren(table);const fixtures=$("fixtures");fixtures.replaceChildren();c.matches.forEach(x=>fixtures.append(element("div","player-row",x.home.name+" "+x.home.score+" × "+x.away.score+" "+x.away.name)));c.history.slice().reverse().forEach(x=>fixtures.append(element("div","player-row",(phaseNames[x.phase]||x.phase)+": "+x.home+" "+x.homeScore+" × "+x.awayScore+" "+x.away+(x.penalties?" (Pên. "+x.penalties.home+"–"+x.penalties.away+")":""))));}
 
 socket.on("roomJoined",code=>{
  currentRoom=code;
@@ -754,6 +733,8 @@ socket.on("roomUpdate",data=>{
  if(room.status==="lobby")renderLobby();
  if(room.status==="auction")renderAuction();
  if(room.status==="finished")renderFinished();
+ if(room.status==="lineup")renderLineup();
+ if(["championship","champion"].includes(room.status))renderCompetition();
 });
 
 socket.on("gameError",error);
@@ -766,6 +747,7 @@ socket.on("disconnect",()=>{
 });
 
 setInterval(()=>{
+ if(room?.status==="lineup")$("lineupClock").textContent="Início em "+Math.max(0,Math.ceil((room.lineupDeadline-Date.now())/1000))+"s";
  const a=room?.auction;
  if(!a)return;
 
