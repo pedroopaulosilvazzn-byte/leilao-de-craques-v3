@@ -1,4 +1,4 @@
-name: Buscar fotos completas
+name: Recuperar fotos pendentes
 
 "on":
   workflow_dispatch:
@@ -10,64 +10,43 @@ permissions:
   contents: read
 
 jobs:
-  buscar-fotos:
+  recuperar:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
 
     steps:
-      - name: Baixar repositorio
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Configurar Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Pesquisar fotos e licencas
+      - name: Recuperar pendencias
         run: |
           node <<'JS'
           const fs = require('fs');
-          const players = require('./players.js');
+          const results = JSON.parse(
+            fs.readFileSync('resultado-fotos.json', 'utf8')
+          );
 
-          const coaches = [
-            'Pep Guardiola',
-            'Carlo Ancelotti',
-            'José Mourinho',
-            'Jürgen Klopp',
-            'Diego Simeone',
-            'Abel Ferreira',
-            'Jorge Jesus',
-            'Luis Enrique',
-            'Renato Gaúcho',
-            'Xabi Alonso',
-            'Unai Emery',
-            'Marcelo Bielsa'
-          ];
+          const sleep = ms =>
+            new Promise(r => setTimeout(r, ms));
 
           const aliases = {
             'Gabriel': 'Gabriel Magalhães',
             'Vini Jr.': 'Vinícius Júnior',
-            'Rodri': 'Rodri (footballer)',
-            'Vitinha': 'Vitinha (footballer, born February 2000)',
             'Alisson': 'Alisson Becker',
-            'Bremer': 'Bremer (footballer)',
-            'Grimaldo': 'Álex Grimaldo',
-            'Fermín': 'Fermín López',
-            'Oyarzabal': 'Mikel Oyarzabal',
-            'Zubimendi': 'Martín Zubimendi',
-            'Arrascaeta': 'Giorgian de Arrascaeta',
-            'Pedro': 'Pedro (footballer, born 1997)',
-            'Gerson': 'Gerson (footballer, born 1997)',
+            'Vitinha': 'Vitinha (footballer, born February 2000)',
+            'Rodri': 'Rodri (footballer)',
             'Fábio': 'Fábio (footballer, born 1980)',
+            'Paulinho': 'Paulinho (footballer, born 2000)',
+            'Pedro': 'Pedro (footballer, born 1997)',
+            'João Pedro': 'João Pedro (footballer, born 2001)',
             'Hulk': 'Hulk (footballer)',
             'Oscar': 'Oscar (footballer, born 1991)',
-            'Paulinho': 'Paulinho (footballer, born 2000)',
-            'João Pedro': 'João Pedro (footballer, born 2001)',
+            'Arrascaeta': 'Giorgian de Arrascaeta',
             'Luis Enrique': 'Luis Enrique (footballer)'
           };
-
-          const sleep = ms =>
-            new Promise(r => setTimeout(r, ms));
 
           async function api(base, params) {
             const url = new URL(base);
@@ -78,17 +57,22 @@ jobs:
             });
 
             for (let attempt = 0; attempt < 3; attempt++) {
-              try {
-                await sleep(1200);
+              await sleep(5000);
 
+              try {
                 const response = await fetch(url, {
                   headers: {
                     'User-Agent':
-                      'LeilaoDeCraques/2.0 (GitHub: ' +
+                      'LeilaoDeCraques/3.0 (GitHub: ' +
                       process.env.GITHUB_REPOSITORY + ')'
                   },
                   signal: AbortSignal.timeout(30000)
                 });
+
+                if (response.status === 429) {
+                  await sleep(60000);
+                  throw new Error('HTTP 429');
+                }
 
                 if (!response.ok) {
                   throw new Error('HTTP ' + response.status);
@@ -98,23 +82,25 @@ jobs:
                 if (data.error) {
                   throw new Error(data.error.info);
                 }
+
                 return data;
               } catch (error) {
                 if (attempt === 2) throw error;
-                await sleep(5000 * (attempt + 1));
+                await sleep(15000);
               }
             }
           }
 
-          const wiki = 'https://en.wikipedia.org/w/api.php';
-          const commons = 'https://commons.wikimedia.org/w/api.php';
-
           async function search(person) {
-            const title = aliases[person.name] || person.name;
+            const wiki =
+              'https://en.wikipedia.org/w/api.php';
+
+            const commons =
+              'https://commons.wikimedia.org/w/api.php';
 
             const data = await api(wiki, {
               action: 'query',
-              titles: title,
+              titles: aliases[person.name] || person.name,
               redirects: '1',
               prop: 'pageimages|description',
               piprop: 'name|thumbnail',
@@ -123,14 +109,11 @@ jobs:
             });
 
             const page = data.query?.pages?.[0];
-            const description = page?.description || '';
 
             if (!page?.pageimage ||
-                !/football|soccer/i.test(description)) {
+                !/football|soccer/i.test(page.description || '')) {
               return {
                 ...person,
-                title: page?.title,
-                description,
                 status: 'REVISAR_IDENTIDADE_OU_FOTO'
               };
             }
@@ -143,15 +126,12 @@ jobs:
               iiurlwidth: '300'
             });
 
-            const image =
+            const img =
               info.query?.pages?.[0]?.imageinfo?.[0];
 
-            const metadata = image?.extmetadata || {};
-            const license =
-              metadata.LicenseShortName?.value || '';
-            const author = metadata.Artist?.value || '';
-            const licenseUrl =
-              metadata.LicenseUrl?.value || '';
+            const meta = img?.extmetadata || {};
+            const license = meta.LicenseShortName?.value || '';
+            const author = meta.Artist?.value || '';
 
             const allowed =
               /^(CC BY(?:-SA)? [1-4]\.[05]|CC0|Public domain)$/i
@@ -160,70 +140,70 @@ jobs:
             return {
               ...person,
               title: page.title,
-              description,
+              description: page.description,
               file: page.pageimage,
-              photo: image?.thumburl || image?.url || null,
-              source: image?.descriptionurl || null,
+              photo: img?.thumburl || img?.url || null,
+              source: img?.descriptionurl || null,
               author,
               license,
-              licenseUrl,
-              status: allowed && author && image?.url
+              licenseUrl: meta.LicenseUrl?.value || '',
+              status: allowed && author && img?.url
                 ? 'CANDIDATA_PARA_REVISAO'
                 : 'REVISAR_LICENCA'
             };
           }
 
           async function main() {
-            const people = [
-              ...players.map(p => ({
-                id: p.id,
-                name: p.name,
-                club: p.club,
-                type: 'player'
-              })),
-              ...coaches.map((name, i) => ({
-                id: 'coach-' + (i + 1),
-                name,
-                type: 'coach'
-              }))
-            ];
+            const pending = results.filter(r =>
+              r.status !== 'CANDIDATA_PARA_REVISAO'
+            );
 
-            const results = [];
+            console.log('TOTAL:', results.length);
+            console.log('PENDENTES:', pending.length);
 
-            console.log('TOTAL CADASTRADO:', people.length);
-
-            for (let i = 0; i < people.length; i++) {
-              const person = people[i];
-
-              try {
-                const result = await search(person);
-                results.push(result);
-                console.log(
-                  i + 1, '/', people.length,
-                  person.name, result.status
-                );
-              } catch (error) {
-                results.push({
-                  ...person,
-                  status: 'ERRO',
-                  error: error.message
-                });
-                console.log(person.name, error.message);
-              }
-
+            function save() {
               fs.writeFileSync(
-                'resultado-fotos.json',
+                'resultado-atualizado.json',
                 JSON.stringify(results, null, 2)
               );
+            }
 
-              if ((i + 1) % 25 === 0) {
-                await sleep(15000);
+            save();
+
+            let processed = 0;
+
+            for (let i = 0; i < results.length; i++) {
+              if (results[i].status ===
+                  'CANDIDATA_PARA_REVISAO') continue;
+
+              try {
+                results[i] = await search(results[i]);
+              } catch (error) {
+                results[i] = {
+                  ...results[i],
+                  status: 'ERRO',
+                  error: error.message
+                };
+              }
+
+              processed++;
+
+              console.log(
+                processed + '/' + pending.length,
+                results[i].name,
+                results[i].status
+              );
+
+              save();
+
+              if (processed % 10 === 0) {
+                await sleep(30000);
               }
             }
 
-            console.log('TOTAL PROCESSADO:', results.length);
+            console.log('TOTAL FINAL:', results.length);
 
-            console.log('CANDIDATAS:',
+            console.log('FOTOS CANDIDATAS:',
               results.filter(r =>
                 r.status === 'CANDIDATA_PARA_REVISAO'
               ).length
@@ -236,9 +216,9 @@ jobs:
           });
           JS
 
-      - name: Salvar resultados
+      - name: Salvar resultado atualizado
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fotos-completas
-          path: resultado-fotos.json
+          name: fotos-atualizadas
+          path: resultado-atualizado.json
