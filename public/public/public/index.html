@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leilão de Craques</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7f5;
+  color: #173b29;
+}
+
+header {
+  background: white;
+  padding: 18px 24px;
+  border-bottom: 1px solid #dce7df;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 900;
+  color: #146b3b;
+}
+
+.tag {
+  background: #e4f1e8;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.container {
+  max-width: 440px;
+  margin: 45px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #dce7df;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 8px 30px #173b2908;
+}
+
+h1, h2 {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+p {
+  color: #728178;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce7df;
+  border-radius: 9px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  outline-color: #146b3b;
+}
+
+button {
+  width: 100%;
+  border: none;
+  padding: 14px;
+  border-radius: 9px;
+  background: #146b3b;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 9px;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+.secondary {
+  background: #e7f1e9;
+  color: #146b3b;
+}
+
+.yellow {
+  background: #f6d34b;
+  color: #263a29;
+}
+
+.separator {
+  text-align: center;
+  color: #a2aaa4;
+  margin: 16px 0;
+  font-size: 12px;
+}
+
+.room-code {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-align: center;
+  padding: 15px;
+  background: #edf5ef;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #f5f8f5;
+  border-radius: 9px;
+  margin-bottom: 8px;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #dceee0;
+}
+
+.balance {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none;
+}
+
+#error {
+  color: #d63c45;
+  font-size: 13px;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #98a49b;
+  padding: 20px;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 15px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .container {
+    margin: 15px auto;
+    padding: 15px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚽ Leilão de Craques</div>
+  <span class="tag">Multiplayer</span>
+</header>
+
+<main class="container">
+
+  <section id="home" class="card">
+    <h1>Monte seu time.</h1>
+    <p>100 moedas. Grandes craques. Um campeão.</p>
+
+    <input id="name" placeholder="Seu nome" maxlength="25">
+
+    <button onclick="createRoom()">Criar sala</button>
+
+    <div class="separator">OU ENTRE COM UM CÓDIGO</div>
+
+    <input id="code" placeholder="Código da sala" maxlength="6">
+
+    <button class="secondary" onclick="joinRoom()">
+      Entrar na sala
+    </button>
+
+    <div id="error"></div>
+  </section>
+
+  <section id="lobby" class="card hidden">
+
+    <h2>Saguão</h2>
+    <p>Compartilhe o código com seus amigos.</p>
+
+    <div id="roomCode" class="room-code"></div>
+
+    <button class="secondary" onclick="copyCode()">
+      Copiar código
+    </button>
+
+    <h3 id="count">Participantes</h3>
+
+    <div id="players"></div>
+
+    <div id="hostControls" class="hidden">
+
+      <button class="secondary" onclick="addBot()">
+        + Adicionar bot
+      </button>
+
+      <button class="yellow" disabled>
+        Iniciar leilão — em breve
+      </button>
+
+    </div>
+
+    <p>Aguardando o início da partida...</p>
+
+  </section>
+
+</main>
+
+<footer>Leilão de Craques • V3</footer>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+const socket = io();
+let currentRoom = "";
+
+const $ = id => document.getElementById(id);
+
+function createRoom() {
+  const name = $("name").value.trim();
+
+  if (!name) {
+    $("error").textContent = "Digite seu nome.";
+    return;
+  }
+
+  $("error").textContent = "";
+  socket.emit("createRoom", { name });
+}
+
+function joinRoom() {
+  const name = $("name").value.trim();
+  const code = $("code").value.trim().toUpperCase();
+
+  if (!name || !code) {
+    $("error").textContent = "Preencha seu nome e o código.";
+    return;
+  }
+
+  $("error").textContent = "";
+  socket.emit("joinRoom", { name, code });
+}
+
+function addBot() {
+  socket.emit("addBot", currentRoom);
+}
+
+async function copyCode() {
+  try {
+    await navigator.clipboard.writeText(currentRoom);
+    alert("Código copiado!");
+  } catch {
+    alert("Código da sala: " + currentRoom);
+  }
+}
+
+socket.on("gameError", message => {
+  $("error").textContent = message;
+});
+
+socket.on("roomJoined", code => {
+  currentRoom = code;
+  $("home").classList.add("hidden");
+  $("lobby").classList.remove("hidden");
+  $("roomCode").textContent = code;
+});
+
+socket.on("roomUpdate", room => {
+  if (room.code !== currentRoom) return;
+
+  $("count").textContent =
+    "Participantes (" + room.players.length + "/10)";
+
+  $("players").replaceChildren();
+
+  room.players.forEach(player => {
+    const row = document.createElement("div");
+    row.className = "player";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = player.bot ? "🤖" : "⚽";
+
+    const name = document.createElement("span");
+    name.textContent = player.name;
+
+    if (player.id === room.host) {
+      name.textContent += " 👑";
+    }
+
+    if (player.id === socket.id) {
+      name.textContent += " (você)";
+    }
+
+    const balance = document.createElement("span");
+    balance.className = "balance";
+    balance.textContent = "R$ " + player.balance;
+
+    row.append(avatar, name, balance);
+    $("players").appendChild(row);
+  });
+
+  $("hostControls").classList.toggle(
+    "hidden",
+    room.host !== socket.id
+  );
+});
+
+socket.on("disconnect", () => {
+  currentRoom = "";
+  $("lobby").classList.add("hidden");
+  $("home").classList.remove("hidden");
+  $("error").textContent =
+    "Conexão perdida. Entre novamente na sala.";
+});
+</script>
+
+</body>
+</html>
