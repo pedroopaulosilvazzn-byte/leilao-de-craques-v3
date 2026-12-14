@@ -26,7 +26,7 @@ jobs:
           async function main() {
             const results = [];
 
-            for (const player of players.slice(0, 5)) {
+            for (const player of players) {
               try {
                 const url = new URL('https://en.wikipedia.org/w/api.php');
                 url.search = new URLSearchParams({
