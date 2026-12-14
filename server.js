@@ -7,6 +7,8 @@ const crypto = require("crypto");
 const players = require("./players");
 const { createBot, decideBid, reactionTime, getRole } = require("./bots");
 
+const { createChampionship, advanceChampionship, tickChampionship, setTeamTactic } = require("./championship");
+
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
@@ -16,8 +18,8 @@ app.use(express.static(path.join(__dirname, "public")));
 const rooms = Object.create(null);
 const timers = Object.create(null);
 
-const INITIAL_TIME = 15000;
-const BID_TIME = 5000;
+const INITIAL_TIME = 10000;
+const BID_TIME = 3000;
 const SQUAD_SIZE = 5;
 
 function shuffle(array) {
@@ -45,7 +47,10 @@ function clearTimers(code) {
 function schedule(code, callback, delay) {
   if (!timers[code]) timers[code] = [];
 
-  const timer = setTimeout(callback, delay);
+  const timer = setTimeout(() => {
+    if (timers[code]) timers[code] = timers[code].filter(t => t !== timer);
+    callback();
+  }, delay);
   timers[code].push(timer);
 }
 
@@ -84,13 +89,73 @@ function eligiblePlayers(room) {
   );
 }
 
+const FORMATIONS = {"1-3":["DEF","ATT","ATT","ATT"],"3-1":["DEF","DEF","DEF","ATT"],"2-2":["DEF","DEF","ATT","ATT"],"2-1-1":["DEF","DEF","MID","ATT"],"1-1-2":["DEF","MID","ATT","ATT"]};
+function playerKey(p) { return String(p.id ?? p.name); }
+function roles(p) {
+  const positions = [p.position, ...(Array.isArray(p.positions) ? p.positions : typeof p.positions === "string" ? p.positions.split(/[,/;]+/) : [])];
+  return [...new Set(positions.filter(Boolean).map(getRole))];
+}
+function arrange(team) {
+  const choices = Object.keys(FORMATIONS);
+  let best = null;
+  for (const formation of choices) {
+    const slots = [...FORMATIONS[formation], "GK"];
+    function visit(i, used, lineup, score) {
+      if (i === slots.length) {
+        if (!best || score > best.score) best = {formation, lineup:[...lineup], score};
+        return;
+      }
+      visit(i+1, used, [...lineup,null], score);
+      team.squad.forEach((p,j) => {
+        if (!used.includes(j) && roles(p).includes(slots[i])) visit(i+1,[...used,j],[...lineup,playerKey(p)],score+100+(formation===team.formation?1:0));
+      });
+    }
+    visit(0,[],[],0);
+  }
+  team.formation = best.formation;
+  team.lineup = best.lineup;
+}
 function finishAuction(room) {
   clearTimers(room.code);
-  room.status = "finished";
   room.auction = null;
   room.queue = [];
-
+  if (room.players.length < 2) { room.status = "finished"; return updateRoom(room); }
+  const used = new Set(room.players.flatMap(t => t.squad.map(playerKey)));
+  room.recovery = [];
+  for (const team of room.players) {
+    while (team.squad.length < SQUAD_SIZE) {
+      const needKeeper = !hasKeeper(team);
+      const pool = players.filter(p => !used.has(playerKey(p)) && (getRole(p.position)==="GK")===needKeeper);
+      pool.sort((a,b)=>(Number(a.overall)||0)-(Number(b.overall)||0));
+      const p = pool[0];
+      if (!p || team.balance < 1) break;
+      used.add(playerKey(p)); team.balance--; team.squad.push({...p,price:1});
+      room.recovery.push({team:team.name,player:p.name,price:1});
+    }
+    arrange(team);
+  }
+  room.status = "lineup";
+  room.lineupDeadline = Date.now()+20000;
   updateRoom(room);
+  schedule(room.code,()=>startChampionship(room),20000);
+}
+function startChampionship(room) {
+  if (room.status !== "lineup") return;
+  clearTimers(room.code);
+  // Only players in legal lineup slots participate in the match.
+  const teams = room.players.map(t=>({...t,squad:t.lineup.filter(Boolean).map(id=>t.squad.find(p=>playerKey(p)===id)).filter(Boolean)}));
+  room.championship = createChampionship(teams);
+  room.status = "championship";
+  advanceChampionship(room.championship);
+  updateRoom(room);
+  function loop() {
+    if (rooms[room.code]!==room || room.status!=="championship") return;
+    tickChampionship(room.championship);
+    if (room.championship.status === "finished") room.status = "champion";
+    updateRoom(room);
+    if (room.status === "championship") schedule(room.code,loop,250);
+  }
+  schedule(room.code,loop,250);
 }
 
 function nextPlayer(room) {
@@ -160,6 +225,8 @@ function closeAuction(room) {
       ...auction.player,
       price: auction.bid
     });
+
+    arrange(winner);
 
     auction.result = winner.name + " contratou " +
       auction.player.name + " por R$ " + auction.bid;
@@ -401,7 +468,8 @@ io.on("connection", socket => {
       number,
       valid.includes(difficulty)
         ? difficulty
-        : "hard"
+        : "hard",
+      room.players.map(p => p.name)
     ));
 
     updateRoom(room);
@@ -478,15 +546,43 @@ io.on("connection", socket => {
     passBid(room, socket.id);
   });
 
+  socket.on("setLineup", (data = {}) => {
+    const room = rooms[socket.data.room];
+    if (!room || !["auction","lineup"].includes(room.status)) return;
+    const team = room.players.find(p=>p.id===socket.id);
+    const slots = Object.hasOwn(FORMATIONS,data.formation) ? [...FORMATIONS[data.formation],"GK"] : null;
+    if (!team || !slots || !Array.isArray(data.lineup) || data.lineup.length!==5) return;
+    const ids = data.lineup.filter(x=>x!==null);
+    if (new Set(ids).size!==ids.length || !data.lineup.every((id,i)=>id===null || team.squad.some(p=>playerKey(p)===id && roles(p).includes(slots[i])))) return socket.emit("gameError","Posição inválida.");
+    team.formation=data.formation; team.lineup=data.lineup; updateRoom(room);
+  });
+  socket.on("startChampionship",()=>{
+    const room=rooms[socket.data.room];
+    if(room && room.host===socket.id) startChampionship(room);
+  });
+  socket.on("changeTactic", tactic=>{
+    const room=rooms[socket.data.room];
+    if(room?.status==="championship" && typeof tactic==="string" && ["defensive","balanced","offensive","pressing"].includes(tactic)) {
+      if(setTeamTactic(room.championship,socket.id,tactic)) updateRoom(room);
+    }
+  });
+
   socket.on("disconnect", () => {
     const code = socket.data.room;
     const room = rooms[code];
 
     if (!room) return;
 
-    room.players = room.players.filter(p =>
-      p.id !== socket.id
-    );
+    if (room.status === "lobby") {
+      room.players = room.players.filter(p => p.id !== socket.id);
+    } else {
+      const team = room.players.find(p=>p.id===socket.id);
+      if(team) { team.bot=true; team.disconnected=true; team.difficulty="normal"; team.personality="strategist"; }
+      if(room.championship) {
+        for(const t of room.championship.teams) if(t.id===socket.id) {t.bot=true;t.personality="strategist";}
+        for(const m of room.championship.matches) for(const t of [m.home,m.away]) if(t.id===socket.id) {t.bot=true;t.personality="strategist";}
+      }
+    }
 
     const humans = room.players.filter(p => !p.bot);
 
@@ -523,5 +619,5 @@ io.on("connection", socket => {
 const PORT = process.env.PORT || 3000;
 
 server.listen(PORT, () => {
-  console.log("Leilão de Craques V3 online!");
+  console.log("Leilão de Craques V3.1 online!");
 });
