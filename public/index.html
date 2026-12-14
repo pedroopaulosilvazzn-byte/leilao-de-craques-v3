@@ -4,356 +4,780 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leilão de Craques</title>
-
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+:root{
+ --green:#176b40;
+ --light:#e8f2eb;
+ --yellow:#f6d34b;
+ --border:#dce5df;
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f7f5;
-  color: #173b29;
+body{
+ margin:0;
+ background:#f4f7f4;
+ color:#193b29;
+ font-family:Arial,sans-serif;
 }
-
-header {
-  background: white;
-  padding: 18px 24px;
-  border-bottom: 1px solid #dce7df;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+header{
+ background:white;
+ border-bottom:1px solid var(--border);
+ padding:16px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-weight:900;
+ color:var(--green);
 }
-
-.logo {
-  font-size: 20px;
-  font-weight: 900;
-  color: #146b3b;
+main{max-width:1400px;margin:auto;padding:15px}
+.card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:16px;
 }
-
-.tag {
-  background: #e4f1e8;
-  padding: 7px 12px;
-  border-radius: 20px;
-  font-size: 11px;
+.home{max-width:430px;margin:35px auto}
+h1,h2,h3{margin:0 0 12px}
+p,small{color:#748279}
+input,select{
+ width:100%;
+ padding:12px;
+ border:1px solid var(--border);
+ border-radius:8px;
+ font-size:16px;
+ margin:6px 0;
 }
-
-.container {
-  max-width: 440px;
-  margin: 45px auto;
-  padding: 20px;
+button{
+ border:0;
+ border-radius:8px;
+ background:var(--green);
+ color:white;
+ font-size:14px;
+ font-weight:bold;
+ padding:12px;
+ cursor:pointer;
+ min-height:44px;
 }
-
-.card {
-  background: white;
-  border: 1px solid #dce7df;
-  border-radius: 18px;
-  padding: 25px;
-  box-shadow: 0 8px 30px #173b2908;
+button:disabled{opacity:.35;cursor:not-allowed}
+.full{width:100%;margin-top:8px}
+.secondary{background:var(--light);color:var(--green)}
+.yellow{background:var(--yellow);color:#263323}
+.hidden{display:none!important}
+.room-code{
+ font-size:32px;
+ letter-spacing:5px;
+ text-align:center;
+ background:var(--light);
+ padding:15px;
+ border-radius:10px;
+ font-weight:bold;
 }
-
-h1, h2 {
-  margin-top: 0;
+.player-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:12px;
+ background:#f2f6f3;
+ border-radius:8px;
+ margin:6px 0;
 }
-
-h1 {
-  font-size: 26px;
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:12px;
+ font-size:13px;
 }
-
-p {
-  color: #728178;
-  font-size: 14px;
-  line-height: 1.5;
+.layout{
+ display:grid;
+ grid-template-columns:1fr 1.1fr 1.4fr;
+ gap:12px;
+ align-items:start;
 }
-
-input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #dce7df;
-  border-radius: 9px;
-  margin-bottom: 12px;
-  font-size: 16px;
-  outline-color: #146b3b;
+.auction{text-align:center}
+.timer{
+ width:68px;
+ height:68px;
+ border:5px solid var(--green);
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ margin:8px auto;
+ font-size:25px;
+ font-weight:900;
+ font-variant-numeric:tabular-nums;
 }
-
-button {
-  width: 100%;
-  border: none;
-  padding: 14px;
-  border-radius: 9px;
-  background: #146b3b;
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-bottom: 9px;
+.timer.urgent{color:#d83b45;border-color:#d83b45}
+.portrait{
+ width:110px;
+ height:110px;
+ object-fit:contain;
+ margin:8px auto;
+ display:block;
 }
-
-button:hover {
-  filter: brightness(1.08);
+.avatar{
+ width:90px;
+ height:90px;
+ background:var(--light);
+ border-radius:50%;
+ margin:10px auto;
+ display:grid;
+ place-items:center;
+ font-size:44px;
 }
-
-.secondary {
-  background: #e7f1e9;
-  color: #146b3b;
+.overall{
+ display:inline-block;
+ background:var(--green);
+ color:white;
+ border-radius:6px;
+ padding:5px 10px;
+ font-weight:bold;
 }
-
-.yellow {
-  background: #f6d34b;
-  color: #263a29;
+.price{
+ font-size:38px;
+ font-weight:900;
+ color:var(--green);
+ margin:6px 0;
 }
-
-.separator {
-  text-align: center;
-  color: #a2aaa4;
-  margin: 16px 0;
-  font-size: 12px;
+.bid-buttons{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:5px;
+ margin:12px 0;
 }
-
-.room-code {
-  font-size: 32px;
-  font-weight: 900;
-  letter-spacing: 5px;
-  text-align: center;
-  padding: 15px;
-  background: #edf5ef;
-  border-radius: 12px;
-  margin-bottom: 15px;
+.pass{
+ width:100%;
+ background:#e8ece9;
+ color:#435448;
 }
-
-.player {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px;
-  background: #f5f8f5;
-  border-radius: 9px;
-  margin-bottom: 8px;
+.custom{
+ display:flex;
+ gap:6px;
+ align-items:center;
+ margin-top:8px;
 }
-
-.avatar {
-  width: 35px;
-  height: 35px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #dceee0;
+.history{
+ text-align:left;
+ margin-top:12px;
+ font-size:12px;
 }
-
-.balance {
-  margin-left: auto;
-  font-size: 12px;
-  font-weight: bold;
+.history div{
+ padding:7px;
+ border-bottom:1px solid #edf1ee;
 }
-
-.hidden {
-  display: none;
+.pitch{
+ position:relative;
+ aspect-ratio:3/4;
+ background:repeating-linear-gradient(
+  0deg,#23834d 0%,#23834d 12.5%,
+  #288e54 12.5%,#288e54 25%
+ );
+ border-radius:8px;
+ overflow:hidden;
+ color:white;
 }
-
-#error {
-  color: #d63c45;
-  font-size: 13px;
-  text-align: center;
+.pitch:before{
+ content:"";
+ position:absolute;
+ inset:5%;
+ border:1px solid #ffffff88;
 }
-
-footer {
-  text-align: center;
-  font-size: 12px;
-  color: #98a49b;
-  padding: 20px;
+.midline{
+ position:absolute;
+ top:50%;
+ left:5%;
+ width:90%;
+ border-top:1px solid #ffffff88;
 }
-
-@media (max-width: 600px) {
-  header {
-    padding: 15px;
-  }
-
-  .logo {
-    font-size: 16px;
-  }
-
-  .container {
-    margin: 15px auto;
-    padding: 15px;
-  }
-
-  .card {
-    padding: 20px;
-  }
+.circle{
+ position:absolute;
+ top:50%;
+ left:50%;
+ width:30%;
+ aspect-ratio:1;
+ transform:translate(-50%,-50%);
+ border:1px solid #ffffff88;
+ border-radius:50%;
+}
+.goal{
+ position:absolute;
+ width:48%;
+ height:15%;
+ left:26%;
+ border:1px solid #ffffff88;
+}
+.goal.top{top:5%}
+.goal.bottom{bottom:5%}
+.slot{
+ position:absolute;
+ transform:translate(-50%,-50%);
+ text-align:center;
+ width:42%;
+ font-size:10px;
+ z-index:2;
+}
+.shirt{
+ width:32px;
+ height:32px;
+ margin:auto;
+ border:1px dashed #fff;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:#ffffff25;
+ font-size:15px;
+}
+.filled .shirt{
+ background:#fff;
+ color:var(--green);
+ border:0;
+ font-weight:bold;
+}
+.slot-name{
+ background:#104c32;
+ border-radius:4px;
+ padding:3px;
+ margin-top:3px;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.rivals{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:8px;
+}
+.rival{
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:6px;
+ min-width:0;
+}
+.rival-name{
+ font-size:11px;
+ font-weight:bold;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.rival .pitch{margin:6px 0}
+.rival .shirt{width:20px;height:20px;font-size:9px}
+.rival .slot-name{font-size:7px;padding:2px}
+.attributes{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:5px;
+ margin-top:10px;
+}
+.stat{
+ background:var(--light);
+ border-radius:6px;
+ padding:6px;
+ font-size:11px;
+}
+.stat b{display:block;font-size:15px}
+details{margin:10px 0;font-size:13px}
+summary{cursor:pointer}
+.error{
+ background:#ffeded;
+ color:#ac3030;
+ padding:10px;
+ border-radius:8px;
+ margin-bottom:10px;
+}
+.mobile-nav{display:none}
+.result{
+ background:var(--light);
+ padding:10px;
+ border-radius:8px;
+ margin:8px 0;
+ font-weight:bold;
+}
+@media(max-width:700px) and (orientation:portrait){
+ main{padding:9px;padding-bottom:75px}
+ header{padding:12px;font-size:14px}
+ .layout{display:flex;flex-direction:column}
+ .layout>section{width:100%}
+ .auction{order:-1}
+ .mobile-nav{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  position:fixed;
+  bottom:0;left:0;right:0;
+  background:white;
+  border-top:1px solid var(--border);
+  padding:8px;
+  gap:5px;
+  z-index:10;
+ }
+ .mobile-nav button{font-size:12px}
+ .myteam .pitch{max-width:270px;margin:auto}
+ .rivals{grid-template-columns:repeat(3,1fr)}
+ .card{padding:12px}
+ .timer{width:55px;height:55px;font-size:22px}
+ .portrait{width:85px;height:85px}
+ .avatar{width:70px;height:70px}
+}
+@media(max-width:950px) and (orientation:landscape){
+ .layout{grid-template-columns:1fr 1.2fr 1fr}
+ .rivals{grid-template-columns:repeat(2,1fr)}
+ .card{padding:8px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">⚽ Leilão de Craques</div>
-  <span class="tag">Multiplayer</span>
+ <span>⚽ LEILÃO DE CRAQUES</span>
+ <small>V3 • Online</small>
 </header>
 
-<main class="container">
+<main>
+<div id="error" class="error hidden"></div>
 
-  <section id="home" class="card">
-    <h1>Monte seu time.</h1>
-    <p>100 moedas. Grandes craques. Um campeão.</p>
+<section id="home" class="card home">
+ <h1>Monte seu time.</h1>
+ <p>100 moedas. Grandes craques. Um campeão.</p>
+ <input id="name" placeholder="Seu nome" maxlength="25">
+ <button class="full" onclick="createRoom()">Criar sala</button>
+ <p style="text-align:center">OU ENTRE COM UM CÓDIGO</p>
+ <input id="code" placeholder="Código da sala" maxlength="6">
+ <button class="full secondary" onclick="joinRoom()">Entrar na sala</button>
+</section>
 
-    <input id="name" placeholder="Seu nome" maxlength="25">
+<section id="lobby" class="card home hidden">
+ <h2>Saguão</h2>
+ <p>Compartilhe o código com seus amigos.</p>
+ <div id="roomCode" class="room-code"></div>
+ <button class="full secondary" onclick="copyCode()">Copiar código</button>
+ <h3 id="count" style="margin-top:20px"></h3>
+ <div id="players"></div>
+ <div id="hostControls" class="hidden">
+  <small>Dificuldade dos bots</small>
+  <select id="difficulty">
+   <option value="easy">Fácil</option>
+   <option value="normal">Normal</option>
+   <option value="hard" selected>Difícil</option>
+   <option value="legendary">Lendário</option>
+  </select>
+  <button class="full secondary" onclick="addBot()">🤖 Adicionar bot</button>
+  <button class="full yellow" onclick="socket.emit('startAuction')">Iniciar leilão</button>
+ </div>
+</section>
 
-    <button onclick="createRoom()">Criar sala</button>
+<section id="game" class="hidden">
+ <div class="topbar">
+  <b id="round"></b>
+  <b id="balance"></b>
+ </div>
 
-    <div class="separator">OU ENTRE COM UM CÓDIGO</div>
+ <div class="layout">
 
-    <input id="code" placeholder="Código da sala" maxlength="6">
-
-    <button class="secondary" onclick="joinRoom()">
-      Entrar na sala
-    </button>
-
-    <div id="error"></div>
+  <section class="card myteam" id="teamPanel">
+   <h3>Meu elenco</h3>
+   <p id="squadCount"></p>
+   <div id="myPitch"></div>
+   <div id="mySquad"></div>
   </section>
 
-  <section id="lobby" class="card hidden">
+  <section class="card auction" id="auctionPanel">
+   <small>CRAQUE NA PRAÇA</small>
+   <div id="timer" class="timer">15</div>
+   <img id="photo" class="portrait hidden" alt="Jogador">
+   <div id="avatar" class="avatar">👤</div>
+   <span id="overall" class="overall"></span>
+   <h2 id="playerName" style="margin-top:8px"></h2>
+   <small id="playerInfo"></small>
 
-    <h2>Saguão</h2>
-    <p>Compartilhe o código com seus amigos.</p>
+   <details>
+    <summary>••• Ver atributos</summary>
+    <div id="attributes" class="attributes"></div>
+   </details>
 
-    <div id="roomCode" class="room-code"></div>
+   <small id="leader">Maior lance</small>
+   <div id="price" class="price">0</div>
 
-    <button class="secondary" onclick="copyCode()">
-      Copiar código
-    </button>
+   <div id="result" class="result hidden"></div>
 
-    <h3 id="count">Participantes</h3>
-
-    <div id="players"></div>
-
-    <div id="hostControls" class="hidden">
-
-      <button class="secondary" onclick="addBot()">
-        + Adicionar bot
-      </button>
-
-      <button class="yellow" disabled>
-        Iniciar leilão — em breve
-      </button>
-
+   <div id="bidControls">
+    <div class="bid-buttons">
+     <button data-add="1" onclick="bid(1)">+1</button>
+     <button data-add="5" onclick="bid(5)">+5</button>
+     <button data-add="10" onclick="bid(10)">+10</button>
+     <button id="allIn" class="yellow" onclick="allIn()">Tudo</button>
     </div>
 
-    <p>Aguardando o início da partida...</p>
+    <button id="passButton" class="pass" onclick="pass()">Passar lance</button>
 
+    <div class="custom">
+     <input id="customBid" type="number" min="1" placeholder="Outro valor">
+     <button id="customButton" onclick="customBid()">Lance</button>
+    </div>
+   </div>
+
+   <small id="bidStatus"></small>
+   <div id="history" class="history"></div>
   </section>
+
+  <section class="card" id="rivalsPanel">
+   <h3>Adversários</h3>
+   <div id="rivals" class="rivals"></div>
+  </section>
+
+ </div>
+
+ <nav class="mobile-nav">
+  <button onclick="goTo('auctionPanel')">🔨 Leilão</button>
+  <button class="secondary" onclick="goTo('teamPanel')">⚽ Meu time</button>
+  <button class="secondary" onclick="goTo('rivalsPanel')">👥 Rivais</button>
+ </nav>
+</section>
+
+<section id="finished" class="card hidden">
+ <h1>Leilão encerrado!</h1>
+ <p>Confira os elencos montados.</p>
+ <div id="finalTeams"></div>
+ <button class="full" onclick="location.reload()">Voltar ao início</button>
+</section>
 
 </main>
 
-<footer>Leilão de Craques • V3</footer>
-
 <script src="/socket.io/socket.io.js"></script>
-
 <script>
 const socket = io();
-let currentRoom = "";
-
 const $ = id => document.getElementById(id);
 
-function createRoom() {
-  const name = $("name").value.trim();
+let currentRoom = "";
+let room = null;
+let errorTimer;
 
-  if (!name) {
-    $("error").textContent = "Digite seu nome.";
-    return;
-  }
-
-  $("error").textContent = "";
-  socket.emit("createRoom", { name });
+function show(id){
+ ["home","lobby","game","finished"].forEach(x =>
+  $(x).classList.toggle("hidden",x!==id)
+ );
 }
 
-function joinRoom() {
-  const name = $("name").value.trim();
-  const code = $("code").value.trim().toUpperCase();
-
-  if (!name || !code) {
-    $("error").textContent = "Preencha seu nome e o código.";
-    return;
-  }
-
-  $("error").textContent = "";
-  socket.emit("joinRoom", { name, code });
+function error(message){
+ clearTimeout(errorTimer);
+ $("error").textContent=message;
+ $("error").classList.remove("hidden");
+ errorTimer=setTimeout(()=>
+  $("error").classList.add("hidden"),4000);
 }
 
-function addBot() {
-  socket.emit("addBot", currentRoom);
+function createRoom(){
+ const name=$("name").value.trim();
+ if(!name)return error("Digite seu nome.");
+ socket.emit("createRoom",{name});
 }
 
-async function copyCode() {
-  try {
-    await navigator.clipboard.writeText(currentRoom);
-    alert("Código copiado!");
-  } catch {
-    alert("Código da sala: " + currentRoom);
-  }
+function joinRoom(){
+ const name=$("name").value.trim();
+ const code=$("code").value.trim().toUpperCase();
+ if(!name||!code)return error("Preencha nome e código.");
+ socket.emit("joinRoom",{name,code});
 }
 
-socket.on("gameError", message => {
-  $("error").textContent = message;
-});
+function addBot(){
+ socket.emit("addBot",{
+  difficulty:$("difficulty").value
+ });
+}
 
-socket.on("roomJoined", code => {
-  currentRoom = code;
-  $("home").classList.add("hidden");
-  $("lobby").classList.remove("hidden");
-  $("roomCode").textContent = code;
-});
+async function copyCode(){
+ try{
+  await navigator.clipboard.writeText(currentRoom);
+  error("Código copiado!");
+ }catch{
+  error("Código: "+currentRoom);
+ }
+}
 
-socket.on("roomUpdate", room => {
-  if (room.code !== currentRoom) return;
+function me(){
+ return room?.players.find(p=>p.id===socket.id);
+}
 
-  $("count").textContent =
-    "Participantes (" + room.players.length + "/10)";
+function maxBid(){
+ const p=me();
+ if(!p)return 0;
+ return Math.max(0,p.balance-Math.max(0,4-p.squad.length));
+}
 
-  $("players").replaceChildren();
+function role(position){
+ const p=String(position).toUpperCase();
+ if(["GK","GOL"].includes(p))return "GK";
+ if(["CB","LB","RB","ZAG","LE","LD"].includes(p))return "DEF";
+ if(["CM","CAM","CDM","VOL","MAT","MC","MEI"].includes(p))return "MID";
+ return "ATT";
+}
 
-  room.players.forEach(player => {
-    const row = document.createElement("div");
-    row.className = "player";
+function canBid(){
+ const p=me(),a=room?.auction;
+ if(!p||!a||a.state!=="active")return false;
+ if(a.deadline<=Date.now())return false;
+ if(a.leader===p.id||a.passed.includes(p.id))return false;
+ if(p.squad.length>=5)return false;
+ const keeper=p.squad.some(x=>role(x.position)==="GK");
+ const targetKeeper=role(a.player.position)==="GK";
+ if(keeper&&targetKeeper)return false;
+ if(p.squad.length===4&&!keeper&&!targetKeeper)return false;
+ return maxBid()>a.bid;
+}
 
-    const avatar = document.createElement("div");
-    avatar.className = "avatar";
-    avatar.textContent = player.bot ? "🤖" : "⚽";
+function bid(increment){
+ if(!canBid())return;
+ socket.emit("bid",room.auction.bid+increment);
+}
 
-    const name = document.createElement("span");
-    name.textContent = player.name;
+function allIn(){
+ if(canBid())socket.emit("bid",maxBid());
+}
 
-    if (player.id === room.host) {
-      name.textContent += " 👑";
-    }
+function customBid(){
+ if(!canBid())return;
+ const amount=Number($("customBid").value);
+ if(!Number.isInteger(amount)||amount<=room.auction.bid||amount>maxBid()){
+  return error("Digite um lance válido.");
+ }
+ socket.emit("bid",amount);
+ $("customBid").value="";
+}
 
-    if (player.id === socket.id) {
-      name.textContent += " (você)";
-    }
+function pass(){
+ if(canBid())socket.emit("pass");
+}
 
-    const balance = document.createElement("span");
-    balance.className = "balance";
-    balance.textContent = "R$ " + player.balance;
+function goTo(id){
+ $(id).scrollIntoView({behavior:"smooth",block:"start"});
+}
 
-    row.append(avatar, name, balance);
-    $("players").appendChild(row);
-  });
+function element(tag,cls,text){
+ const e=document.createElement(tag);
+ if(cls)e.className=cls;
+ if(text!==undefined)e.textContent=text;
+ return e;
+}
 
-  $("hostControls").classList.toggle(
-    "hidden",
-    room.host !== socket.id
+function pitch(squad){
+ const field=element("div","pitch");
+ field.append(
+  element("div","midline"),
+  element("div","circle"),
+  element("div","goal top"),
+  element("div","goal bottom")
+ );
+
+ const keeper=squad.find(p=>role(p.position)==="GK");
+ const outfield=squad.filter(p=>role(p.position)!=="GK");
+
+ const coords=[
+  [50,18],[25,43],[75,43],[50,68],[50,88]
+ ];
+
+ const ordered=[
+  outfield[0],outfield[1],
+  outfield[2],outfield[3],keeper
+ ];
+
+ coords.forEach(([x,y],i)=>{
+  const p=ordered[i];
+  const slot=element("div","slot"+(p?" filled":""));
+  slot.style.left=x+"%";
+  slot.style.top=y+"%";
+
+  slot.append(
+   element("div","shirt",p?String(p.overall):"+"),
+   element("div","slot-name",p?p.name:(i===4?"GOL":"Vazio"))
   );
+  field.appendChild(slot);
+ });
+
+ return field;
+}
+
+function renderLobby(){
+ show("lobby");
+ $("roomCode").textContent=room.code;
+ $("count").textContent="Participantes ("+room.players.length+"/10)";
+ $("players").replaceChildren();
+
+ room.players.forEach(p=>{
+  const row=element("div","player-row");
+  row.append(
+   element("span","", (p.bot?"🤖 ":"⚽ ")+p.name+
+    (p.id===room.host?" 👑":"")),
+   element("b","","100")
+  );
+  $("players").appendChild(row);
+ });
+
+ $("hostControls").classList.toggle("hidden",room.host!==socket.id);
+}
+
+function renderTeams(){
+ const p=me();
+ if(!p)return;
+
+ $("balance").textContent="💰 "+p.balance+" moedas";
+ $("squadCount").textContent=p.squad.length+"/5 jogadores";
+ $("myPitch").replaceChildren(pitch(p.squad));
+ $("mySquad").replaceChildren();
+
+ p.squad.forEach(x=>{
+  $("mySquad").appendChild(element(
+   "div","player-row",
+   x.name+" · "+x.position+" · "+x.overall
+  ));
+ });
+
+ $("rivals").replaceChildren();
+
+ room.players.filter(x=>x.id!==socket.id).forEach(x=>{
+  const card=element("div","rival");
+  card.append(
+   element("div","rival-name",(x.bot?"🤖 ":"")+x.name),
+   pitch(x.squad),
+   element("small","",x.balance+" moedas · "+x.squad.length+"/5")
+  );
+  $("rivals").appendChild(card);
+ });
+}
+
+function renderAuction(){
+ show("game");
+ renderTeams();
+
+ const a=room.auction;
+ if(!a)return;
+
+ const p=a.player;
+ $("round").textContent="Jogador "+room.round+" de "+room.total;
+ $("playerName").textContent=p.name;
+ $("playerInfo").textContent=p.position+" · "+(p.club||"");
+ $("overall").textContent=p.overall+" OVR";
+ $("price").textContent=a.bid+" moedas";
+
+ const leader=room.players.find(x=>x.id===a.leader);
+ $("leader").textContent=leader?"Maior lance: "+leader.name:"Lance inicial";
+
+ const photo=p.photo||p.image||p.imageUrl||p.photoUrl;
+ const validPhoto=typeof photo==="string"&&/^https?:\/\//i.test(photo);
+
+ $("photo").classList.toggle("hidden",!validPhoto);
+ $("avatar").classList.toggle("hidden",validPhoto);
+
+ if(validPhoto){
+  $("photo").onerror=()=>{
+   $("photo").classList.add("hidden");
+   $("avatar").classList.remove("hidden");
+  };
+  if($("photo").getAttribute("src")!==photo)$("photo").src=photo;
+ }
+
+ $("attributes").replaceChildren();
+
+ const labels={
+  pace:"VEL",shooting:"FIN",passing:"PAS",
+  dribbling:"DRI",defending:"DEF",
+  physical:"FIS",goalkeeping:"GOL"
+ };
+
+ Object.entries(p.attributes||{}).forEach(([key,value])=>{
+  if(!labels[key])return;
+  const stat=element("div","stat",labels[key]);
+  stat.appendChild(element("b","",String(value)));
+  $("attributes").appendChild(stat);
+ });
+
+ $("result").textContent=a.result||"";
+ $("result").classList.toggle("hidden",a.state!=="closed");
+ $("bidControls").classList.toggle("hidden",a.state!=="active");
+
+ $("history").replaceChildren();
+ (a.history||[]).forEach(h=>{
+  $("history").appendChild(element(
+   "div","",h.name+" — "+h.amount+" moedas"
+  ));
+ });
+
+ refreshControls();
+}
+
+function refreshControls(){
+ const a=room?.auction;
+ if(!a)return;
+
+ const allowed=canBid();
+
+ document.querySelectorAll("[data-add]").forEach(button=>{
+  button.disabled=!allowed||
+   a.bid+Number(button.dataset.add)>maxBid();
+ });
+
+ $("allIn").disabled=!allowed;
+ $("passButton").disabled=!allowed;
+ $("customButton").disabled=!allowed;
+
+ $("bidStatus").textContent=
+  a.state==="closed"?"Leilão encerrado":
+  a.passed.includes(socket.id)?"Você passou este jogador.":
+  a.leader===socket.id?"Você está vencendo!":
+  allowed?"Faça seu lance!":"Aguardando próximo jogador.";
+}
+
+function renderFinished(){
+ show("finished");
+ $("finalTeams").replaceChildren();
+
+ room.players.forEach(p=>{
+  const card=element("div","card");
+  card.style.marginBottom="10px";
+  card.append(
+   element("h3","",p.name),
+   element("p","",p.balance+" moedas restantes"),
+   pitch(p.squad)
+  );
+  p.squad.forEach(x=>card.appendChild(
+   element("div","player-row",x.name+" · "+x.overall)
+  ));
+  $("finalTeams").appendChild(card);
+ });
+}
+
+socket.on("roomJoined",code=>{
+ currentRoom=code;
 });
 
-socket.on("disconnect", () => {
-  currentRoom = "";
-  $("lobby").classList.add("hidden");
-  $("home").classList.remove("hidden");
-  $("error").textContent =
-    "Conexão perdida. Entre novamente na sala.";
+socket.on("roomUpdate",data=>{
+ if(data.code!==currentRoom)return;
+ room=data;
+
+ if(room.status==="lobby")renderLobby();
+ if(room.status==="auction")renderAuction();
+ if(room.status==="finished")renderFinished();
 });
+
+socket.on("gameError",error);
+
+socket.on("disconnect",()=>{
+ room=null;
+ currentRoom="";
+ show("home");
+ error("Conexão perdida. Entre novamente na sala.");
+});
+
+setInterval(()=>{
+ const a=room?.auction;
+ if(!a)return;
+
+ const seconds=a.state==="active"
+  ?Math.max(0,Math.ceil((a.deadline-Date.now())/1000))
+  :0;
+
+ $("timer").textContent=seconds;
+ $("timer").classList.toggle("urgent",seconds<=5);
+
+ refreshControls();
+},200);
 </script>
-
 </body>
 </html>
