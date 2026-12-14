@@ -1,11 +1,11 @@
 name: Buscar fotos dos jogadores
 
-on:
- on:
+"on":
   workflow_dispatch:
   push:
     paths:
       - '.github/workflows/fotos.yml'
+
 permissions:
   contents: read
 
