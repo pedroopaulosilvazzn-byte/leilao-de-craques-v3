@@ -1,4 +1,4 @@
-name: Buscar fotos dos jogadores
+name: Buscar fotos completas
 
 "on":
   workflow_dispatch:
@@ -12,39 +12,82 @@ permissions:
 jobs:
   buscar-fotos:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     steps:
       - name: Baixar repositorio
         uses: actions/checkout@v4
 
-      - name: Buscar fotos na Wikipedia
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Pesquisar fotos e licencas
         run: |
           node <<'JS'
-          const players = require('./players.js');
           const fs = require('fs');
+          const players = require('./players.js');
 
-          async function main() {
-            const results = [];
+          const coaches = [
+            'Pep Guardiola',
+            'Carlo Ancelotti',
+            'José Mourinho',
+            'Jürgen Klopp',
+            'Diego Simeone',
+            'Abel Ferreira',
+            'Jorge Jesus',
+            'Luis Enrique',
+            'Renato Gaúcho',
+            'Xabi Alonso',
+            'Unai Emery',
+            'Marcelo Bielsa'
+          ];
 
-            for (const player of players) {
+          const aliases = {
+            'Gabriel': 'Gabriel Magalhães',
+            'Vini Jr.': 'Vinícius Júnior',
+            'Rodri': 'Rodri (footballer)',
+            'Vitinha': 'Vitinha (footballer, born February 2000)',
+            'Alisson': 'Alisson Becker',
+            'Bremer': 'Bremer (footballer)',
+            'Grimaldo': 'Álex Grimaldo',
+            'Fermín': 'Fermín López',
+            'Oyarzabal': 'Mikel Oyarzabal',
+            'Zubimendi': 'Martín Zubimendi',
+            'Arrascaeta': 'Giorgian de Arrascaeta',
+            'Pedro': 'Pedro (footballer, born 1997)',
+            'Gerson': 'Gerson (footballer, born 1997)',
+            'Fábio': 'Fábio (footballer, born 1980)',
+            'Hulk': 'Hulk (footballer)',
+            'Oscar': 'Oscar (footballer, born 1991)',
+            'Paulinho': 'Paulinho (footballer, born 2000)',
+            'João Pedro': 'João Pedro (footballer, born 2001)',
+            'Luis Enrique': 'Luis Enrique (footballer)'
+          };
+
+          const sleep = ms =>
+            new Promise(r => setTimeout(r, ms));
+
+          async function api(base, params) {
+            const url = new URL(base);
+            url.search = new URLSearchParams({
+              ...params,
+              format: 'json',
+              formatversion: '2'
+            });
+
+            for (let attempt = 0; attempt < 3; attempt++) {
               try {
-                const url = new URL('https://en.wikipedia.org/w/api.php');
-                url.search = new URLSearchParams({
-                  action: 'query',
-                  titles: player.name,
-                  redirects: '1',
-                  prop: 'pageimages|description',
-                  piprop: 'thumbnail',
-                  pithumbsize: '300',
-                  pilicense: 'free',
-                  format: 'json'
-                }).toString();
+                await sleep(1200);
 
                 const response = await fetch(url, {
                   headers: {
-                    'User-Agent': 'LeilaoDeCraques/1.0 (GitHub: ' +
+                    'User-Agent':
+                      'LeilaoDeCraques/2.0 (GitHub: ' +
                       process.env.GITHUB_REPOSITORY + ')'
-                  }
+                  },
+                  signal: AbortSignal.timeout(30000)
                 });
 
                 if (!response.ok) {
@@ -52,27 +95,138 @@ jobs:
                 }
 
                 const data = await response.json();
-                const page = Object.values(data.query.pages)[0];
-                const photo = page.thumbnail?.source || null;
-
-                results.push({
-                  name: player.name,
-                  title: page.title,
-                  description: page.description || '',
-                  photo
-                });
-
-                console.log(player.name, photo || 'SEM FOTO');
+                if (data.error) {
+                  throw new Error(data.error.info);
+                }
+                return data;
               } catch (error) {
-                console.log(player.name, error.message);
+                if (attempt === 2) throw error;
+                await sleep(5000 * (attempt + 1));
               }
+            }
+          }
 
-              await new Promise(r => setTimeout(r, 1500));
+          const wiki = 'https://en.wikipedia.org/w/api.php';
+          const commons = 'https://commons.wikimedia.org/w/api.php';
+
+          async function search(person) {
+            const title = aliases[person.name] || person.name;
+
+            const data = await api(wiki, {
+              action: 'query',
+              titles: title,
+              redirects: '1',
+              prop: 'pageimages|description',
+              piprop: 'name|thumbnail',
+              pithumbsize: '300',
+              pilicense: 'free'
+            });
+
+            const page = data.query?.pages?.[0];
+            const description = page?.description || '';
+
+            if (!page?.pageimage ||
+                !/football|soccer/i.test(description)) {
+              return {
+                ...person,
+                title: page?.title,
+                description,
+                status: 'REVISAR_IDENTIDADE_OU_FOTO'
+              };
             }
 
-            fs.writeFileSync(
-              'resultado-fotos.json',
-              JSON.stringify(results, null, 2)
+            const info = await api(commons, {
+              action: 'query',
+              titles: 'File:' + page.pageimage,
+              prop: 'imageinfo',
+              iiprop: 'url|extmetadata|mime',
+              iiurlwidth: '300'
+            });
+
+            const image =
+              info.query?.pages?.[0]?.imageinfo?.[0];
+
+            const metadata = image?.extmetadata || {};
+            const license =
+              metadata.LicenseShortName?.value || '';
+            const author = metadata.Artist?.value || '';
+            const licenseUrl =
+              metadata.LicenseUrl?.value || '';
+
+            const allowed =
+              /^(CC BY(?:-SA)? [1-4]\.[05]|CC0|Public domain)$/i
+              .test(license);
+
+            return {
+              ...person,
+              title: page.title,
+              description,
+              file: page.pageimage,
+              photo: image?.thumburl || image?.url || null,
+              source: image?.descriptionurl || null,
+              author,
+              license,
+              licenseUrl,
+              status: allowed && author && image?.url
+                ? 'CANDIDATA_PARA_REVISAO'
+                : 'REVISAR_LICENCA'
+            };
+          }
+
+          async function main() {
+            const people = [
+              ...players.map(p => ({
+                id: p.id,
+                name: p.name,
+                club: p.club,
+                type: 'player'
+              })),
+              ...coaches.map((name, i) => ({
+                id: 'coach-' + (i + 1),
+                name,
+                type: 'coach'
+              }))
+            ];
+
+            const results = [];
+
+            console.log('TOTAL CADASTRADO:', people.length);
+
+            for (let i = 0; i < people.length; i++) {
+              const person = people[i];
+
+              try {
+                const result = await search(person);
+                results.push(result);
+                console.log(
+                  i + 1, '/', people.length,
+                  person.name, result.status
+                );
+              } catch (error) {
+                results.push({
+                  ...person,
+                  status: 'ERRO',
+                  error: error.message
+                });
+                console.log(person.name, error.message);
+              }
+
+              fs.writeFileSync(
+                'resultado-fotos.json',
+                JSON.stringify(results, null, 2)
+              );
+
+              if ((i + 1) % 25 === 0) {
+                await sleep(15000);
+              }
+            }
+
+            console.log('TOTAL PROCESSADO:', results.length);
+
+            console.log('CANDIDATAS:',
+              results.filter(r =>
+                r.status === 'CANDIDATA_PARA_REVISAO'
+              ).length
             );
           }
 
@@ -82,8 +236,9 @@ jobs:
           });
           JS
 
-      - name: Salvar resultado
+      - name: Salvar resultados
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: teste-fotos
+          name: fotos-completas
           path: resultado-fotos.json
