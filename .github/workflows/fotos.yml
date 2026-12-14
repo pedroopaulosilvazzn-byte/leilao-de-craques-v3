@@ -1,4 +1,4 @@
-name: Recuperar fotos pendentes
+name: Buscar ultimas fotos
 
 "on":
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  recuperar:
+  buscar:
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Recuperar pendencias
+      - name: Buscar fotos restantes
         run: |
           node <<'JS'
           const fs = require('fs');
@@ -29,49 +29,55 @@ jobs:
             fs.readFileSync('resultado-fotos.json', 'utf8')
           );
 
+          const aliases = {
+            'Bremer': 'Gleison Bremer',
+            'Fermín': 'Fermín López',
+            'De Gea': 'David de Gea',
+            'Gavi': 'Pablo Gavi',
+            'Willi Orban': 'Willi Orbán',
+            'Kim Min Jae': 'Kim Min-jae',
+            'Kenan Yildiz': 'Kenan Yıldız',
+            'Weverton': 'Weverton Pereira da Silva',
+            'Arrascaeta': 'Giorgian de Arrascaeta',
+            'Bruno Henrique': 'Bruno Henrique Pinto',
+            'Paulinho': 'Paulo Henrique Sampaio Filho',
+            'Oscar': 'Oscar dos Santos Emboaba Júnior',
+            'Jhon Arias': 'Jhon Arias',
+            'Alan Patrick': 'Alan Patrick Lourenço'
+          };
+
           const sleep = ms =>
             new Promise(r => setTimeout(r, ms));
 
-          const aliases = {
-            'Gabriel': 'Gabriel Magalhães',
-            'Vini Jr.': 'Vinícius Júnior',
-            'Alisson': 'Alisson Becker',
-            'Vitinha': 'Vitinha (footballer, born February 2000)',
-            'Rodri': 'Rodri (footballer)',
-            'Fábio': 'Fábio (footballer, born 1980)',
-            'Paulinho': 'Paulinho (footballer, born 2000)',
-            'Pedro': 'Pedro (footballer, born 1997)',
-            'João Pedro': 'João Pedro (footballer, born 2001)',
-            'Hulk': 'Hulk (footballer)',
-            'Oscar': 'Oscar (footballer, born 1991)',
-            'Arrascaeta': 'Giorgian de Arrascaeta',
-            'Luis Enrique': 'Luis Enrique (footballer)'
-          };
-
           async function api(base, params) {
+            await sleep(5000);
+
             const url = new URL(base);
             url.search = new URLSearchParams({
               ...params,
               format: 'json',
-              formatversion: '2'
+              formatversion: '2',
+              maxlag: '5'
             });
 
-            for (let attempt = 0; attempt < 3; attempt++) {
-              await sleep(5000);
-
+            for (let i = 0; i < 3; i++) {
               try {
                 const response = await fetch(url, {
                   headers: {
                     'User-Agent':
-                      'LeilaoDeCraques/3.0 (GitHub: ' +
+                      'LeilaoDeCraques/4.0 (GitHub: ' +
                       process.env.GITHUB_REPOSITORY + ')'
                   },
                   signal: AbortSignal.timeout(30000)
                 });
 
-                if (response.status === 429) {
-                  await sleep(60000);
-                  throw new Error('HTTP 429');
+                if (response.status === 429 ||
+                    response.status === 503) {
+                  const retry = Number(
+                    response.headers.get('retry-after')
+                  ) || 60;
+                  await sleep(Math.max(60, retry) * 1000);
+                  continue;
                 }
 
                 if (!response.ok) {
@@ -85,71 +91,94 @@ jobs:
 
                 return data;
               } catch (error) {
-                if (attempt === 2) throw error;
-                await sleep(15000);
+                if (i === 2) throw error;
+                await sleep(30000);
               }
             }
+
+            throw new Error('Limite de consultas');
           }
 
           async function search(person) {
-            const wiki =
-              'https://en.wikipedia.org/w/api.php';
+            const name = aliases[person.name] || person.name;
 
-            const commons =
-              'https://commons.wikimedia.org/w/api.php';
+            for (const lang of ['pt', 'en']) {
+              const wiki =
+                'https://' + lang + '.wikipedia.org/w/api.php';
 
-            const data = await api(wiki, {
-              action: 'query',
-              titles: aliases[person.name] || person.name,
-              redirects: '1',
-              prop: 'pageimages|description',
-              piprop: 'name|thumbnail',
-              pithumbsize: '300',
-              pilicense: 'free'
-            });
+              const query = name +
+                (lang === 'pt' ? ' futebolista' : ' footballer');
 
-            const page = data.query?.pages?.[0];
+              const data = await api(wiki, {
+                action: 'query',
+                generator: 'search',
+                gsrsearch: query,
+                gsrlimit: '3',
+                gsrnamespace: '0',
+                prop: 'pageimages|description',
+                piprop: 'name|thumbnail',
+                pithumbsize: '300',
+                pilicense: 'free'
+              });
 
-            if (!page?.pageimage ||
-                !/football|soccer/i.test(page.description || '')) {
-              return {
-                ...person,
-                status: 'REVISAR_IDENTIDADE_OU_FOTO'
-              };
+              const pages = data.query?.pages || [];
+
+              for (const page of pages) {
+                if (!page.pageimage) continue;
+
+                const desc = page.description || '';
+
+                if (!/football|soccer|futebol/i.test(desc)) {
+                  continue;
+                }
+
+                const info = await api(
+                  'https://commons.wikimedia.org/w/api.php',
+                  {
+                    action: 'query',
+                    titles: 'File:' + page.pageimage,
+                    prop: 'imageinfo',
+                    iiprop: 'url|extmetadata|mime',
+                    iiurlwidth: '300'
+                  }
+                );
+
+                const img =
+                  info.query?.pages?.[0]?.imageinfo?.[0];
+
+                if (!img) continue;
+
+                const meta = img.extmetadata || {};
+                const license =
+                  meta.LicenseShortName?.value || '';
+                const author = meta.Artist?.value || '';
+
+                const allowed =
+                  /^(CC BY(?:-SA)? [1-4]\.[05]|CC0|Public domain)$/i
+                  .test(license);
+
+                if (!allowed || !author || !img.url) {
+                  continue;
+                }
+
+                return {
+                  ...person,
+                  title: page.title,
+                  description: desc,
+                  file: page.pageimage,
+                  photo: img.thumburl || img.url,
+                  source: img.descriptionurl,
+                  author,
+                  license,
+                  licenseUrl: meta.LicenseUrl?.value || '',
+                  status: 'CANDIDATA_PARA_REVISAO'
+                };
+              }
             }
-
-            const info = await api(commons, {
-              action: 'query',
-              titles: 'File:' + page.pageimage,
-              prop: 'imageinfo',
-              iiprop: 'url|extmetadata|mime',
-              iiurlwidth: '300'
-            });
-
-            const img =
-              info.query?.pages?.[0]?.imageinfo?.[0];
-
-            const meta = img?.extmetadata || {};
-            const license = meta.LicenseShortName?.value || '';
-            const author = meta.Artist?.value || '';
-
-            const allowed =
-              /^(CC BY(?:-SA)? [1-4]\.[05]|CC0|Public domain)$/i
-              .test(license);
 
             return {
               ...person,
-              title: page.title,
-              description: page.description,
-              file: page.pageimage,
-              photo: img?.thumburl || img?.url || null,
-              source: img?.descriptionurl || null,
-              author,
-              license,
-              licenseUrl: meta.LicenseUrl?.value || '',
-              status: allowed && author && img?.url
-                ? 'CANDIDATA_PARA_REVISAO'
-                : 'REVISAR_LICENCA'
+              status: 'REVISAO_MANUAL'
             };
           }
 
@@ -158,19 +187,16 @@ jobs:
               r.status !== 'CANDIDATA_PARA_REVISAO'
             );
 
-            console.log('TOTAL:', results.length);
             console.log('PENDENTES:', pending.length);
 
             function save() {
               fs.writeFileSync(
-                'resultado-atualizado.json',
+                'resultado-final.json',
                 JSON.stringify(results, null, 2)
               );
             }
 
             save();
-
-            let processed = 0;
 
             for (let i = 0; i < results.length; i++) {
               if (results[i].status ===
@@ -186,24 +212,18 @@ jobs:
                 };
               }
 
-              processed++;
-
               console.log(
-                processed + '/' + pending.length,
                 results[i].name,
                 results[i].status
               );
 
               save();
-
-              if (processed % 10 === 0) {
-                await sleep(30000);
-              }
+              await sleep(10000);
             }
 
-            console.log('TOTAL FINAL:', results.length);
+            console.log('TOTAL:', results.length);
 
-            console.log('FOTOS CANDIDATAS:',
+            console.log('CANDIDATAS:',
               results.filter(r =>
                 r.status === 'CANDIDATA_PARA_REVISAO'
               ).length
@@ -216,9 +236,9 @@ jobs:
           });
           JS
 
-      - name: Salvar resultado atualizado
+      - name: Salvar resultado
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fotos-atualizadas
-          path: resultado-atualizado.json
+          name: fotos-finais
+          path: resultado-final.json
