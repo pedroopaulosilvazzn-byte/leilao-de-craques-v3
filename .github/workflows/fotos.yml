@@ -1,0 +1,86 @@
+name: Buscar fotos dos jogadores
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  buscar-fotos:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Buscar fotos na Wikipedia
+        run: |
+          node <<'JS'
+          const players = require('./players.js');
+          const fs = require('fs');
+
+          async function main() {
+            const results = [];
+
+            for (const player of players.slice(0, 5)) {
+              try {
+                const url = new URL('https://en.wikipedia.org/w/api.php');
+                url.search = new URLSearchParams({
+                  action: 'query',
+                  titles: player.name,
+                  redirects: '1',
+                  prop: 'pageimages|description',
+                  piprop: 'thumbnail',
+                  pithumbsize: '300',
+                  pilicense: 'free',
+                  format: 'json'
+                }).toString();
+
+                const response = await fetch(url, {
+                  headers: {
+                    'User-Agent': 'LeilaoDeCraques/1.0 (GitHub: ' +
+                      process.env.GITHUB_REPOSITORY + ')'
+                  }
+                });
+
+                if (!response.ok) {
+                  throw new Error('HTTP ' + response.status);
+                }
+
+                const data = await response.json();
+                const page = Object.values(data.query.pages)[0];
+                const photo = page.thumbnail?.source || null;
+
+                results.push({
+                  name: player.name,
+                  title: page.title,
+                  description: page.description || '',
+                  photo
+                });
+
+                console.log(player.name, photo || 'SEM FOTO');
+              } catch (error) {
+                console.log(player.name, error.message);
+              }
+
+              await new Promise(r => setTimeout(r, 1500));
+            }
+
+            fs.writeFileSync(
+              'resultado-fotos.json',
+              JSON.stringify(results, null, 2)
+            );
+          }
+
+          main().catch(error => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          JS
+
+      - name: Salvar resultado
+        uses: actions/upload-artifact@v4
+        with:
+          name: teste-fotos
+          path: resultado-fotos.json
