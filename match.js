@@ -1,0 +1,492 @@
+const TACTICS = {
+  defensive: {
+    attack: 0.75,
+    defense: 1.30,
+    possession: 0.90,
+    fatigue: 0.65
+  },
+  balanced: {
+    attack: 1,
+    defense: 1,
+    possession: 1,
+    fatigue: 1
+  },
+  offensive: {
+    attack: 1.30,
+    defense: 0.80,
+    possession: 1.10,
+    fatigue: 1.20
+  },
+  pressing: {
+    attack: 1.20,
+    defense: 1.10,
+    possession: 1.25,
+    fatigue: 1.85
+  }
+};
+
+const FORMATIONS = {
+  "1-3": { attack: 1.20, defense: 0.80 },
+  "3-1": { attack: 0.80, defense: 1.20 },
+  "2-2": { attack: 1.00, defense: 1.00 },
+  "2-1-1": { attack: 0.95, defense: 1.10 },
+  "1-1-2": { attack: 1.10, defense: 0.95 }
+};
+
+function random(min, max) {
+  return min + Math.random() * (max - min);
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function isKeeper(player) {
+  return ["GK", "GOL"].includes(
+    String(player.position).toUpperCase()
+  );
+}
+
+function attribute(player, key) {
+  const value = Number(
+    player.attributes?.[key] ??
+    player[key] ??
+    player.overall ??
+    70
+  );
+
+  return Number.isFinite(value) ? value : 70;
+}
+
+function createTeam(player) {
+  return {
+    id: player.id,
+    name: player.name,
+    bot: player.bot,
+    personality: player.personality,
+    squad: player.squad.map(p => ({
+      ...p,
+      energy: 100,
+      goals: 0,
+      assists: 0
+    })),
+    formation: FORMATIONS[player.formation]
+      ? player.formation : "2-2",
+    tactic: "balanced",
+    score: 0,
+    stats: {
+      shots: 0,
+      onTarget: 0,
+      saves: 0,
+      possession: 50,
+      passes: 0,
+      tackles: 0
+    }
+  };
+}
+
+function createMatch(home, away, knockout = false) {
+  return {
+    id: Math.random().toString(36).slice(2),
+    home: createTeam(home),
+    away: createTeam(away),
+    minute: 0,
+    status: "playing",
+    knockout,
+    winner: null,
+    penalties: null,
+    events: [{
+      minute: 0,
+      text: "A bola vai rolar!"
+    }]
+  };
+}
+
+function addEvent(match, text, type = "normal") {
+  match.events.unshift({
+    minute: match.minute,
+    text,
+    type
+  });
+
+  match.events = match.events.slice(0, 40);
+}
+
+function changeTactic(match, teamId, tactic) {
+  if (match.status !== "playing") return false;
+  if (!TACTICS[tactic]) return false;
+
+  const team = [match.home, match.away]
+    .find(t => t.id === teamId);
+
+  if (!team) return false;
+  if (team.tactic === tactic) return true;
+
+  team.tactic = tactic;
+
+  const names = {
+    defensive: "Defensivo",
+    balanced: "Equilibrado",
+    offensive: "Ofensivo",
+    pressing: "Pressão constante"
+  };
+
+  addEvent(
+    match,
+    team.name + " mudou para " + names[tactic],
+    "tactic"
+  );
+
+  return true;
+}
+
+function strength(team) {
+  const tactic = TACTICS[team.tactic];
+  const formation = FORMATIONS[team.formation];
+
+  const outfield = team.squad.filter(p => !isKeeper(p));
+  const keeper = team.squad.find(isKeeper);
+
+  let attack = 0;
+  let defense = 0;
+  let control = 0;
+
+  outfield.forEach(p => {
+    const energy = 0.55 + p.energy / 220;
+
+    attack += (
+      attribute(p, "shooting") * 0.40 +
+      attribute(p, "dribbling") * 0.25 +
+      attribute(p, "pace") * 0.20 +
+      attribute(p, "passing") * 0.15
+    ) * energy;
+
+    defense += (
+      attribute(p, "defending") * 0.65 +
+      attribute(p, "physical") * 0.35
+    ) * energy;
+
+    control += (
+      attribute(p, "passing") * 0.60 +
+      attribute(p, "dribbling") * 0.40
+    ) * energy;
+  });
+
+  return {
+    attack: attack / 4 *
+      tactic.attack * formation.attack,
+
+    defense: defense / 4 *
+      tactic.defense * formation.defense,
+
+    control: control / 4 * tactic.possession,
+
+    goalkeeper: keeper
+      ? attribute(keeper, "goalkeeping") *
+        (0.65 + keeper.energy / 285)
+      : 20
+  };
+}
+
+function choosePlayer(team, key) {
+  const players = team.squad.filter(p => !isKeeper(p));
+
+  if (!players.length) return null;
+
+  const weights = players.map(p =>
+    Math.max(1, attribute(p, key) * p.energy / 100)
+  );
+
+  let roll = Math.random() *
+    weights.reduce((a, b) => a + b, 0);
+
+  for (let i = 0; i < players.length; i++) {
+    roll -= weights[i];
+
+    if (roll <= 0) return players[i];
+  }
+
+  return players[players.length - 1];
+}
+
+function simulateAttack(match, attacking, defending) {
+  const a = strength(attacking);
+  const d = strength(defending);
+
+  const shooter = choosePlayer(attacking, "shooting");
+
+  if (!shooter) return;
+
+  const chance = clamp(
+    0.60 + (a.attack - d.defense) / 160,
+    0.15,
+    0.90
+  );
+
+  if (Math.random() > chance) {
+    defending.stats.tackles++;
+
+    addEvent(
+      match,
+      defending.name + " recupera a bola."
+    );
+
+    return;
+  }
+
+  attacking.stats.shots++;
+
+  const accuracy = clamp(
+    attribute(shooter, "shooting") / 125 *
+    shooter.energy / 100,
+    0.20,
+    0.85
+  );
+
+  if (Math.random() > accuracy) {
+    addEvent(
+      match,
+      shooter.name + " finaliza para fora!"
+    );
+
+    return;
+  }
+
+  attacking.stats.onTarget++;
+
+  const goalChance = clamp(
+    0.30 +
+    (a.attack - d.defense) / 250 +
+    (attribute(shooter, "shooting") -
+      d.goalkeeper) / 220,
+    0.08,
+    0.75
+  );
+
+  if (Math.random() < goalChance) {
+    attacking.score++;
+    shooter.goals++;
+
+    const assistant = choosePlayer(
+      attacking, "passing"
+    );
+
+    if (assistant && assistant !== shooter) {
+      assistant.assists++;
+    }
+
+    addEvent(
+      match,
+      "GOOOOL! " + shooter.name +
+      " marca para " + attacking.name + "!",
+      "goal"
+    );
+
+  } else {
+    defending.stats.saves++;
+
+    const keeper = defending.squad.find(isKeeper);
+
+    addEvent(
+      match,
+      (keeper?.name || defending.name) +
+      " faz uma grande defesa!",
+      "save"
+    );
+  }
+}
+
+function botStrategy(match, team, opponent) {
+  if (!team.bot) return;
+
+  let tactic = "balanced";
+
+  if (match.minute >= 65 &&
+      team.score < opponent.score) {
+    tactic = "offensive";
+
+    if (match.minute >= 80) {
+      tactic = "pressing";
+    }
+
+  } else if (match.minute >= 70 &&
+             team.score > opponent.score) {
+    tactic = "defensive";
+
+  } else if (team.personality === "defensive") {
+    tactic = "defensive";
+
+  } else if (team.personality === "offensive" ||
+             team.personality === "galactic") {
+    tactic = "offensive";
+
+  } else if (team.personality === "aggressive") {
+    tactic = "pressing";
+  }
+
+  const energy = team.squad.reduce(
+    (sum, p) => sum + p.energy, 0
+  ) / Math.max(1, team.squad.length);
+
+  if (energy < 35 && tactic === "pressing") {
+    tactic = "balanced";
+  }
+
+  changeTactic(match, team.id, tactic);
+}
+
+function penaltyShootout(match) {
+  const home = match.home;
+  const away = match.away;
+
+  const result = {
+    home: 0,
+    away: 0,
+    kicks: []
+  };
+
+  function kick(team, opponent) {
+    const shooter = choosePlayer(team, "shooting");
+    const keeper = opponent.squad.find(isKeeper);
+
+    const shooting = shooter
+      ? attribute(shooter, "shooting") : 40;
+
+    const goalkeeping = keeper
+      ? attribute(keeper, "goalkeeping") : 20;
+
+    const probability = clamp(
+      0.75 + (shooting - goalkeeping) / 250,
+      0.40,
+      0.92
+    );
+
+    const scored = Math.random() < probability;
+
+    result.kicks.push({
+      team: team.name,
+      player: shooter?.name || "Cobrador",
+      scored
+    });
+
+    return scored ? 1 : 0;
+  }
+
+  for (let i = 0; i < 5; i++) {
+    result.home += kick(home, away);
+    result.away += kick(away, home);
+  }
+
+  while (result.home === result.away) {
+    result.home += kick(home, away);
+    result.away += kick(away, home);
+  }
+
+  match.penalties = result;
+
+  match.winner = result.home > result.away
+    ? home.id : away.id;
+
+  addEvent(
+    match,
+    "Pênaltis: " + result.home +
+    " x " + result.away,
+    "penalty"
+  );
+}
+
+function finishMatch(match) {
+  match.status = "finished";
+
+  if (match.home.score > match.away.score) {
+    match.winner = match.home.id;
+
+  } else if (match.away.score > match.home.score) {
+    match.winner = match.away.id;
+
+  } else if (match.knockout) {
+    penaltyShootout(match);
+  }
+
+  addEvent(match, "Fim de jogo!", "finish");
+}
+
+function tickMatch(match) {
+  if (match.status !== "playing") return match;
+
+  match.minute = Math.min(90, match.minute + 1);
+
+  if (match.minute === 1 ||
+      match.minute % 10 === 0) {
+    botStrategy(match, match.home, match.away);
+    botStrategy(match, match.away, match.home);
+  }
+
+  [match.home, match.away].forEach(team => {
+    team.squad.forEach(p => {
+      const fatigue = TACTICS[team.tactic].fatigue;
+
+      const stamina = clamp(
+        attribute(p, "physical") / 85,
+        0.60,
+        1.20
+      );
+
+      p.energy = Math.max(
+        15,
+        p.energy - random(0.20, 0.65) *
+        fatigue / stamina
+      );
+    });
+  });
+
+  const home = strength(match.home);
+  const away = strength(match.away);
+
+  const possession = clamp(
+    home.control /
+    Math.max(1, home.control + away.control),
+    0.25,
+    0.75
+  );
+
+  match.home.stats.possession =
+    Math.round(possession * 100);
+
+  match.away.stats.possession =
+    100 - match.home.stats.possession;
+
+  const homeAttacks = Math.random() < possession;
+
+  const attacking = homeAttacks
+    ? match.home : match.away;
+
+  const defending = homeAttacks
+    ? match.away : match.home;
+
+  attacking.stats.passes +=
+    Math.floor(random(2, 7));
+
+  if (Math.random() < 0.28) {
+    simulateAttack(match, attacking, defending);
+  }
+
+  if (match.minute === 45) {
+    addEvent(match, "Intervalo!", "interval");
+  }
+
+  if (match.minute >= 90) {
+    finishMatch(match);
+  }
+
+  return match;
+}
+
+module.exports = {
+  createMatch,
+  tickMatch,
+  changeTactic,
+  finishMatch,
+  TACTICS,
+  FORMATIONS
+};
