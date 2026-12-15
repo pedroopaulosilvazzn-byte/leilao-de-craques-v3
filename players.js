@@ -6098,5 +6098,130 @@ module.exports = [
     },
     "photo": "https://100pracada.thefenomeno.com/img/br/p/85314.webp",
     "provisional": true
-  }
+  },
+{
+  "id": 99000001,
+  "name": "Zezudo",
+  "club": "Craques da Resenha",
+  "position": "GOL",
+  "positions": [
+    "GOL"
+  ],
+  "overall": 90,
+  "attributes": {
+    "pace": 72,
+    "shooting": 15,
+    "passing": 85,
+    "dribbling": 35,
+    "defending": 25,
+    "physical": 80,
+    "goalkeeping": 92,
+    "finishing": 15,
+    "vision": 80,
+    "strength": 80,
+    "reflexes": 94,
+    "stamina": 90
+  },
+  "photo": "https://leilao-de-craques-v3.onrender.com/resenha/zezudo.webp"
+},
+{
+  "id": 99000002,
+  "name": "Ian",
+  "club": "Craques da Resenha",
+  "position": "ZAG",
+  "positions": [
+    "ZAG"
+  ],
+  "overall": 67,
+  "attributes": {
+    "pace": 89,
+    "shooting": 45,
+    "passing": 85,
+    "dribbling": 78,
+    "defending": 88,
+    "physical": 85,
+    "goalkeeping": 8,
+    "finishing": 45,
+    "vision": 85,
+    "strength": 85,
+    "reflexes": 8,
+    "stamina": 90
+  },
+  "photo": "https://leilao-de-craques-v3.onrender.com/resenha/ian.webp"
+},
+{
+  "id": 99000003,
+  "name": "Kaku Vey",
+  "club": "Craques da Resenha",
+  "position": "PD",
+  "positions": [
+    "PD"
+  ],
+  "overall": 90,
+  "attributes": {
+    "pace": 96,
+    "shooting": 91,
+    "passing": 86,
+    "dribbling": 95,
+    "defending": 40,
+    "physical": 82,
+    "goalkeeping": 8,
+    "finishing": 91,
+    "vision": 86,
+    "strength": 82,
+    "reflexes": 8,
+    "stamina": 88
+  },
+  "photo": "https://leilao-de-craques-v3.onrender.com/resenha/kaku-vey.webp"
+},
+{
+  "id": 99000004,
+  "name": "Juruba",
+  "club": "Craques da Resenha",
+  "position": "MEI",
+  "positions": [
+    "MEI"
+  ],
+  "overall": 90,
+  "attributes": {
+    "pace": 85,
+    "shooting": 86,
+    "passing": 94,
+    "dribbling": 91,
+    "defending": 85,
+    "physical": 96,
+    "goalkeeping": 8,
+    "finishing": 86,
+    "vision": 94,
+    "strength": 96,
+    "reflexes": 8,
+    "stamina": 99
+  },
+  "photo": "https://leilao-de-craques-v3.onrender.com/resenha/juruba.webp"
+},
+{
+  "id": 99000005,
+  "name": "Pedro",
+  "club": "Craques da Resenha",
+  "position": "ATA",
+  "positions": [
+    "ATA"
+  ],
+  "overall": 90,
+  "attributes": {
+    "pace": 79,
+    "shooting": 98,
+    "passing": 83,
+    "dribbling": 93,
+    "defending": 35,
+    "physical": 94,
+    "goalkeeping": 8,
+    "finishing": 98,
+    "vision": 83,
+    "strength": 94,
+    "reflexes": 8,
+    "stamina": 76
+  },
+  "photo": "https://leilao-de-craques-v3.onrender.com/resenha/pedro.webp"
+}
 ];
