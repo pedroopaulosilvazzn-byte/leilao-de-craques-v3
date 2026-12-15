@@ -1,4 +1,3 @@
-// Elenco original preservado; fotos candidatas Wikimedia, sem validacao visual.
 module.exports = [
   {
     "id": 231747,
@@ -791,7 +790,7 @@ module.exports = [
       "strength": 69,
       "reflexes": 14
     },
-    "photo": ""
+    "photo": "https://100pracada.thefenomeno.com/img/eu/p/480692.webp"
   },
   {
     "id": 243715,
@@ -2784,7 +2783,7 @@ module.exports = [
       "strength": 62,
       "reflexes": 7
     },
-    "photo": ""
+    "photo": "https://100pracada.thefenomeno.com/img/eu/p/636703.webp"
   },
   {
     "id": 78012,
@@ -3768,7 +3767,7 @@ module.exports = [
       "strength": 71,
       "reflexes": 14
     },
-    "photo": ""
+    "photo": "https://100pracada.thefenomeno.com/img/eu/p/845654.webp"
   },
   {
     "id": 193080,
@@ -3792,7 +3791,7 @@ module.exports = [
       "strength": null,
       "reflexes": 85
     },
-    "photo": ""
+    "photo": "https://100pracada.thefenomeno.com/img/eu/p/59377.webp"
   },
   {
     "id": 197781,
@@ -3847,7 +3846,7 @@ module.exports = [
       "strength": 85,
       "reflexes": 6
     },
-    "photo": ""
+    "photo": "https://100pracada.thefenomeno.com/img/eu/p/93740.webp"
   },
   {
     "id": 205452,
@@ -4121,7 +4120,7 @@ module.exports = [
       "strength": null,
       "reflexes": 86
     },
-    "photo": ""
+    "photo": "https://100pracada.thefenomeno.com/img/eu/p/197929.webp"
   },
   {
     "id": 225193,
@@ -4637,7 +4636,7 @@ module.exports = [
       "strength": 83,
       "reflexes": 7
     },
-    "photo": ""
+    "photo": "https://100pracada.thefenomeno.com/img/eu/p/257732.webp"
   },
   {
     "id": 244669,
@@ -4911,7 +4910,7 @@ module.exports = [
       "strength": 58,
       "reflexes": 13
     },
-    "photo": ""
+    "photo": "https://100pracada.thefenomeno.com/img/eu/p/646740.webp"
   },
   {
     "id": 264309,
@@ -4967,7 +4966,7 @@ module.exports = [
       "strength": 64,
       "reflexes": 14
     },
-    "photo": ""
+    "photo": "https://100pracada.thefenomeno.com/img/eu/p/670858.webp"
   },
   {
     "id": 270673,
@@ -5025,7 +5024,7 @@ module.exports = [
       "strength": 73,
       "reflexes": 10
     },
-    "photo": ""
+    "photo": "https://100pracada.thefenomeno.com/img/eu/p/775605.webp"
   },
   {
     "id": 275298,
@@ -5457,7 +5456,7 @@ module.exports = [
       "strength": 73,
       "reflexes": 15
     },
-    "photo": "",
+    "photo": "https://100pracada.thefenomeno.com/img/br/p/248410.webp",
     "provisional": true
   },
   {
@@ -5514,7 +5513,7 @@ module.exports = [
       "strength": 69,
       "reflexes": 11
     },
-    "photo": "",
+    "photo": "https://100pracada.thefenomeno.com/img/br/p/353108.webp",
     "provisional": true
   },
   {
@@ -5602,7 +5601,7 @@ module.exports = [
       "strength": 78,
       "reflexes": 12
     },
-    "photo": "",
+    "photo": "https://100pracada.thefenomeno.com/img/br/p/620477.webp",
     "provisional": true
   },
   {
@@ -6097,7 +6096,7 @@ module.exports = [
       "strength": 70,
       "reflexes": 12
     },
-    "photo": "",
+    "photo": "https://100pracada.thefenomeno.com/img/br/p/85314.webp",
     "provisional": true
   }
 ];
