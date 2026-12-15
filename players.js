@@ -6122,7 +6122,7 @@ module.exports = [
     "reflexes": 94,
     "stamina": 90
   },
-  "photo": "https://leilao-de-craques-v3.onrender.com/resenha/zezudo.webp"
+  "photo": "https://leilao-de-craques-v3.onrender.com/zezudo.webp"
 },
 {
   "id": 99000002,
@@ -6147,7 +6147,7 @@ module.exports = [
     "reflexes": 8,
     "stamina": 90
   },
-  "photo": "https://leilao-de-craques-v3.onrender.com/resenha/ian.webp"
+  "photo": "https://leilao-de-craques-v3.onrender.com/ian.webp"
 },
 {
   "id": 99000003,
@@ -6172,7 +6172,7 @@ module.exports = [
     "reflexes": 8,
     "stamina": 88
   },
-  "photo": "https://leilao-de-craques-v3.onrender.com/resenha/kaku-vey.webp"
+  "photo": "https://leilao-de-craques-v3.onrender.com/kaku-vey.webp"
 },
 {
   "id": 99000004,
@@ -6197,7 +6197,7 @@ module.exports = [
     "reflexes": 8,
     "stamina": 99
   },
-  "photo": "https://leilao-de-craques-v3.onrender.com/resenha/juruba.webp"
+  "photo": "https://leilao-de-craques-v3.onrender.com/juruba.webp"
 },
 {
   "id": 99000005,
@@ -6222,6 +6222,6 @@ module.exports = [
     "reflexes": 8,
     "stamina": 76
   },
-  "photo": "https://leilao-de-craques-v3.onrender.com/resenha/pedro.webp"
+  "photo": "https://leilao-de-craques-v3.onrender.com/pedro.webp"
 }
 ];
