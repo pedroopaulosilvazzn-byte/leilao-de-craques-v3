@@ -16,7 +16,7 @@ const QUALIFIERS = {
   10: 6
 };
 
-const MATCH_DURATION = 40000;
+const MATCH_DURATION = 30000;
 const TICK_INTERVAL = MATCH_DURATION / 90;
 
 function createTable(players) {
@@ -331,7 +331,7 @@ function tickChampionship(championship) {
 
   const targetMinute = Math.min(
     90,
-    elapsed<18000?Math.floor(elapsed*45/18000):elapsed<22000?45:45+Math.floor((elapsed-22000)*45/18000)
+    Math.floor(elapsed * 90 / MATCH_DURATION)
   );
 
   championship.matches.forEach(match => {

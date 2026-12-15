@@ -429,9 +429,7 @@ function tickMatch(match) {
     simulateAttack(match, attacking, defending);
   }
 
-  if (match.minute === 45) {
-    addEvent(match, "Intervalo!", "interval");
-  }
+
 
   if (match.minute >= 90) {
     finishMatch(match);
