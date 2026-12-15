@@ -1,3 +1,4 @@
+const { getRole } = require("./bots");
 const TACTICS = {
   defensive: {
     attack: 0.75,
@@ -66,6 +67,7 @@ function createTeam(player) {
     personality: player.personality,
     squad: player.squad.map(p => ({
       ...p,
+      matchRole: ({"1-3":["DEF","ATT","ATT","ATT","GK"],"3-1":["DEF","DEF","DEF","ATT","GK"],"2-2":["DEF","DEF","ATT","ATT","GK"],"2-1-1":["DEF","DEF","MID","ATT","GK"],"1-1-2":["DEF","MID","ATT","ATT","GK"]}[player.formation] || [])[player.lineup?.indexOf(String(p.id ?? p.name)) ?? -1] || getRole(p.position),
       energy: 100,
       goals: 0,
       assists: 0
@@ -152,24 +154,26 @@ function strength(team) {
   let control = 0;
 
   outfield.forEach(p => {
-    const energy = 0.55 + p.energy / 220;
+    const energy = 0.65 + p.energy / 285;
+    const role = p.matchRole;
+    const weights = {DEF:[.60,1.35,.95],MID:[.95,.95,1.35],ATT:[1.35,.55,1]}[role] || [1,1,1];
 
     attack += (
       attribute(p, "shooting") * 0.40 +
       attribute(p, "dribbling") * 0.25 +
       attribute(p, "pace") * 0.20 +
       attribute(p, "passing") * 0.15
-    ) * energy;
+    ) * energy * weights[0];
 
     defense += (
       attribute(p, "defending") * 0.65 +
       attribute(p, "physical") * 0.35
-    ) * energy;
+    ) * energy * weights[1];
 
     control += (
       attribute(p, "passing") * 0.60 +
       attribute(p, "dribbling") * 0.40
-    ) * energy;
+    ) * energy * weights[2];
   });
 
   return {
@@ -194,7 +198,7 @@ function choosePlayer(team, key) {
   if (!players.length) return null;
 
   const weights = players.map(p =>
-    Math.max(1, attribute(p, key) * p.energy / 100)
+    Math.max(1, Math.pow(attribute(p, key) / 70, 3) * 70 * p.energy / 100 * (key === "shooting" ? ({ATT:2,MID:1,DEF:.45}[p.matchRole]||1) : 1))
   );
 
   let roll = Math.random() *
@@ -218,7 +222,7 @@ function simulateAttack(match, attacking, defending) {
   if (!shooter) return;
 
   const chance = clamp(
-    0.60 + (a.attack - d.defense) / 160,
+    0.53 + (a.attack - d.defense) / 130,
     0.15,
     0.90
   );
@@ -425,7 +429,7 @@ function tickMatch(match) {
   attacking.stats.passes +=
     Math.floor(random(2, 7));
 
-  if (Math.random() < 0.28) {
+  if (Math.random() < 0.16) {
     simulateAttack(match, attacking, defending);
   }
 
