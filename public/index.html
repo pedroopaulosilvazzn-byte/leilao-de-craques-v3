@@ -332,26 +332,36 @@ summary{cursor:pointer}
 
 .feed .eventCard,.penSave{display:flex;align-items:center;gap:10px;padding:9px;background:#e8f2eb;border-radius:9px;margin:4px 0}.eventPhoto{width:54px;height:54px;flex:0 0 54px;object-fit:cover;object-position:center 22%;border-radius:10px;background:#dce5df}.eventPhotoFallback{display:grid;place-items:center;font-size:25px}.feed .eventCard div{border:0;padding:0}.eventCard small{display:block}.scoreboard.goalFlash{animation:goalFlash 2s ease-out}@keyframes goalFlash{0%,25%{background:#27844e;box-shadow:inset 0 0 0 3px #f6d34b}100%{background:#124b31;box-shadow:none}}@media(prefers-reduced-motion:reduce){.scoreboard.goalFlash{animation:none}}
 .penClock{text-align:center;font-size:24px;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums;margin:8px 0}.penClock.urgent{color:#d83b45}
+/* V4.0 — identidade visual */
+:root{color-scheme:dark;--green:#14b87a;--light:#20352f;--yellow:#f5c451;--border:#35434d;--ink:#101820;--muted:#b5c2cb}
+body{background:radial-gradient(ellipse at 50% 0,#203a34 0,transparent 45%),#101820;color:#f4f6f8;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{background:#151f28;border-color:var(--border);color:#f4f6f8;padding:14px clamp(12px,4vw,40px);gap:10px}header small{font-size:11px;white-space:nowrap}.brand{display:flex;align-items:center;gap:10px;letter-spacing:1px;font-size:14px}.brand svg{width:38px;height:44px;flex:none}
+main{padding-top:24px}.card{background:linear-gradient(145deg,#1c2933,#17212a);border-color:var(--border);border-radius:18px;box-shadow:0 8px 24px #0003}h1,h2,h3{letter-spacing:-.035em}p,small{color:var(--muted)}a{color:#65e4b1}input,select{background:#101820;color:#f4f6f8;border-color:#42525e;border-radius:12px}input::placeholder{color:#a1b0bb}button{background:#14b87a;color:#101820;border-radius:12px;transition:filter .15s,box-shadow .15s}button:not(:disabled):hover{filter:brightness(1.13);box-shadow:0 3px 12px #0003}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f5c451;outline-offset:2px}.secondary{background:#263641;color:#f4f6f8;border:1px solid #42525e}.yellow{background:#f5c451;color:#101820}.pass{background:#293742;color:#e3ebf0}
+#home{max-width:460px;margin:clamp(20px,7vh,75px) auto;padding:clamp(20px,5vw,36px);text-align:center;border-top:3px solid #14b87a}#home h1{font-size:clamp(30px,7vw,43px);line-height:1.05;margin:16px 0 10px}#home .brand{justify-content:center;color:#f5c451}#home .brand svg{width:66px;height:76px}#home input{text-align:left}#home .full{min-height:50px}#home .secondary{border-color:#f5c451;color:#f5c451;background:transparent}.home-kicker{font-size:11px;letter-spacing:2px;color:#f5c451;font-weight:800}.home-meta{margin-top:22px;font-size:11px;letter-spacing:1px;color:var(--muted)}
+.room-code,.player-row,.result,.stat,.postPanel,.bench button,.feed .eventCard,.penSave{background:#22333d;color:#f4f6f8}.bench small{color:var(--muted)}.bench button.chosen,.tactics .active{background:#f5c451;color:#101820}.bench button.chosen small{color:#101820}.topbar{background:#1b2933;border:1px solid var(--border);border-radius:12px;padding:12px;gap:8px}.topbar #balance{color:#f5c451}.auction{border-top:3px solid #14b87a}.portrait{width:clamp(125px,19vw,190px);height:clamp(145px,22vw,215px);border:2px solid #f5c451;background:#24343e;box-shadow:0 8px 22px #0005}.overall{background:#f5c451;color:#101820;border-radius:8px}.price{color:#f5c451;font-variant-numeric:tabular-nums}.timer{background:#101820;color:#6ce6b6}.timer.urgent,.penClock.urgent{color:#ff8088;border-color:#ff8088}.history div{border-color:var(--border)}.pitch{background:repeating-linear-gradient(0deg,#176044 0 12.5%,#1b7050 12.5% 25%);border:1px solid #4d9675;border-radius:12px}.rival{background:#142029}.slot-name{background:#102d24}.filled .shirt{color:#176b40}.scoreboard{background:linear-gradient(120deg,#102a25,#174e3b);border:1px solid #377c61;box-shadow:inset 0 0 0 1px #ffffff0a}.scoreboard h2{font-size:clamp(28px,6vw,48px);font-variant-numeric:tabular-nums}.scoreboard small{color:#d5e8df}.goalEvent,.lineupHint{color:#6ce6b6}.eventPhoto{border:1px solid #f5c451;background:#263641}.qualified{background:#203e35}th{color:#b5c2cb}.champion{background:linear-gradient(145deg,#3b3020,#222b30);border:1px solid #f5c451;color:#f5c451;margin-bottom:12px}.penGoal{border-color:#e7f0ed;box-shadow:0 0 0 4px #14b87a;border-radius:5px}.penGoal button{color:white}.penClock{color:#6ce6b6}.mobile-nav{background:#151f28;border-color:var(--border)}.error{background:#49252b;color:#ffb9bd}.photo-credit a{color:#6ce6b6}.tablewrap{border-radius:10px}progress{accent-color:#14b87a}@media(max-width:700px){main{padding-top:12px}.card{border-radius:14px}.brand{font-size:12px;letter-spacing:.4px}.brand svg{width:30px;height:35px}.bid-buttons button{padding:8px}.portrait{width:135px;height:155px}}@media(prefers-reduced-motion:reduce){button{transition:none}}
+
 </style>
 </head>
 <body>
 
 <header>
- <span>⚽ LEILÃO DE CRAQUES</span>
- <small>V3.5.2 • Online</small>
+ <span class="brand"><svg viewBox="0 0 64 74" aria-hidden="true"><path d="M32 3 60 13v25c0 15-12 25-28 33C16 63 4 53 4 38V13Z" fill="#101820" stroke="#f5c451" stroke-width="3"/><path d="M13 18 32 11 51 18v19c0 11-8 20-19 26-11-6-19-15-19-26Z" fill="#14b87a"/><circle cx="32" cy="33" r="15" fill="#f4f6f8"/><path d="m32 25 7 5-3 8h-8l-3-8Z M18 29l7 1m14 0 7-1M28 38l-5 7m13-7 5 7M32 25v-7" fill="#101820" stroke="#101820" stroke-width="2"/><path d="m25 52 7 4 7-4" fill="none" stroke="#f5c451" stroke-width="3"/></svg> LEILÃO DE CRAQUES</span>
+ <small>V4.0 • Online</small>
 </header>
 
 <main>
 <div id="error" class="error hidden"></div>
 
 <section id="home" class="card home">
- <h1>Monte seu time.</h1>
- <p>100 moedas. Grandes craques. Um campeão.</p>
+ <div class="brand"><svg viewBox="0 0 64 74" aria-hidden="true"><path d="M32 3 60 13v25c0 15-12 25-28 33C16 63 4 53 4 38V13Z" fill="#101820" stroke="#f5c451" stroke-width="3"/><path d="M13 18 32 11 51 18v19c0 11-8 20-19 26-11-6-19-15-19-26Z" fill="#14b87a"/><circle cx="32" cy="33" r="15" fill="#f4f6f8"/><path d="m32 25 7 5-3 8h-8l-3-8Z M18 29l7 1m14 0 7-1M28 38l-5 7m13-7 5 7M32 25v-7" fill="#101820" stroke="#101820" stroke-width="2"/><path d="m25 52 7 4 7-4" fill="none" stroke="#f5c451" stroke-width="3"/></svg></div><div class="home-kicker">O FUTEBOL É SEU</div>
+ <h1>Monte seu império.</h1>
+ <p>100 moedas. 5 craques. 1 campeão.</p>
  <input id="name" placeholder="Seu nome" maxlength="25">
  <button class="full" onclick="createRoom()">Criar sala</button>
  <p style="text-align:center">OU ENTRE COM UM CÓDIGO</p>
  <input id="code" placeholder="Código da sala" maxlength="6">
- <button class="full secondary" onclick="joinRoom()">Entrar na sala</button>
+ <button class="full secondary" onclick="joinRoom()">Entrar em uma sala</button>
+ <div class="home-meta">V4.0 • MULTIPLAYER ONLINE</div>
 </section>
 
 <section id="lobby" class="card home hidden">
