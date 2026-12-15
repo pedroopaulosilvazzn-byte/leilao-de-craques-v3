@@ -335,66 +335,24 @@ function botStrategy(match, team, opponent) {
   changeTactic(match, team.id, tactic);
 }
 
+const secret = new WeakMap();
 function penaltyShootout(match) {
-  const home = match.home;
-  const away = match.away;
-
-  const result = {
-    home: 0,
-    away: 0,
-    kicks: []
-  };
-
-  function kick(team, opponent) {
-    const shooter = choosePlayer(team, "shooting");
-    const keeper = opponent.squad.find(isKeeper);
-
-    const shooting = shooter
-      ? attribute(shooter, "shooting") : 40;
-
-    const goalkeeping = keeper
-      ? attribute(keeper, "goalkeeping") : 20;
-
-    const probability = clamp(
-      0.75 + (shooting - goalkeeping) / 250,
-      0.40,
-      0.92
-    );
-
-    const scored = Math.random() < probability;
-
-    result.kicks.push({
-      team: team.name,
-      player: shooter?.name || "Cobrador",
-      scored
-    });
-
-    return scored ? 1 : 0;
-  }
-
-  for (let i = 0; i < 5; i++) {
-    result.home += kick(home, away);
-    result.away += kick(away, home);
-  }
-
-  while (result.home === result.away) {
-    result.home += kick(home, away);
-    result.away += kick(away, home);
-  }
-
-  match.penalties = result;
-
-  match.winner = result.home > result.away
-    ? home.id : away.id;
-
-  addEvent(
-    match,
-    "Pênaltis: " + result.home +
-    " x " + result.away,
-    "penalty"
-  );
+ match.status="penalties"; match.penalties={home:0,away:0,kicks:[],turn:0,deadline:Date.now()+5000,ready:[]}; secret.set(match,{});
 }
-
+function choosePenalty(m,id,corner){
+ if(m.status!=="penalties" || !Number.isInteger(corner)||corner<0||corner>4||![m.home.id,m.away.id].includes(id)||m.penalties.reveal||Date.now()>=m.penalties.deadline)return false;
+ const choices=secret.get(m); if(Object.hasOwn(choices,id))return false; choices[id]=corner; m.penalties.ready.push(id); return true;
+}
+function tickPenalty(m){
+ if(m.status!=="penalties")return;
+ const p=m.penalties, now=Date.now();
+ if(p.reveal){if(now<p.deadline)return; if(p.turn>=10 && p.turn%2===0 && p.home!==p.away){m.winner=p.home>p.away?m.home.id:m.away.id;m.status="finished";return;} p.reveal=null;p.ready=[];p.deadline=now+5000;secret.set(m,{});return;}
+ const choices=secret.get(m); for(const t of [m.home,m.away])if(t.bot&&!Object.hasOwn(choices,t.id))choosePenalty(m,t.id,Math.floor(Math.random()*5));
+ if(now<p.deadline && p.ready.length<2)return;
+ const h=p.turn%2===0, shooter=h?m.home:m.away, keeper=h?m.away:m.home;
+ const shot=choices[shooter.id]??Math.floor(Math.random()*5), dive=choices[keeper.id]??Math.floor(Math.random()*5), scored=shot!==dive;
+ if(scored)p[h?"home":"away"]++;p.kicks.push({team:shooter.name,scored,shot,dive});p.turn++;p.reveal={shot,dive,scored};p.deadline=now+1800;
+}
 function finishMatch(match) {
   match.status = "finished";
 
@@ -486,7 +444,7 @@ module.exports = {
   createMatch,
   tickMatch,
   changeTactic,
-  finishMatch,
+  finishMatch, choosePenalty, tickPenalty,
   TACTICS,
   FORMATIONS
 };

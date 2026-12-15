@@ -66,7 +66,7 @@ function canBuy(player, target, amount = 1) {
   const slots = SQUAD_SIZE - player.squad.length;
   const keeper = getRole(target.position) === "GK";
 
-  if (slots <= 0) return false;
+  if (slots <= 0 || !fits(player, target)) return false;
   if (keeper && hasKeeper(player)) return false;
   if (slots === 1 && !hasKeeper(player) && !keeper) {
     return false;
@@ -95,8 +95,13 @@ function roles(p) {
   const positions = [p.position, ...(Array.isArray(p.positions) ? p.positions : typeof p.positions === "string" ? p.positions.split(/[,/;]+/) : [])];
   return [...new Set(positions.filter(Boolean).map(getRole))];
 }
+function fits(team, target, formation=team.formation||"2-2") {
+ const squad=[...team.squad,...(target?[target]:[])], slots=[...FORMATIONS[formation],"GK"];
+ function visit(i,used){return i===squad.length || slots.some((r,j)=>!used.includes(j)&&roles(squad[i]).includes(r)&&visit(i+1,[...used,j]));}
+ return visit(0,[]);
+}
 function arrange(team) {
-  const choices = Object.keys(FORMATIONS);
+  const choices = [team.formation||"2-2"];
   let best = null;
   for (const formation of choices) {
     const slots = [...FORMATIONS[formation], "GK"];
@@ -125,7 +130,7 @@ function finishAuction(room) {
   for (const team of room.players) {
     while (team.squad.length < SQUAD_SIZE) {
       const needKeeper = !hasKeeper(team);
-      const pool = players.filter(p => !used.has(playerKey(p)) && (getRole(p.position)==="GK")===needKeeper);
+      const pool = players.filter(p => !used.has(playerKey(p)) && fits(team,p));
       pool.sort((a,b)=>(Number(a.overall)||0)-(Number(b.overall)||0));
       const p = pool[0];
       if (!p || team.balance < 1) break;
@@ -382,7 +387,7 @@ io.on("connection", socket => {
         name,
         balance: 100,
         squad: [],
-        bot: false
+        formation: "2-2", bot: false
       }],
       auction: null,
       queue: [],
@@ -435,7 +440,7 @@ io.on("connection", socket => {
       name,
       balance: 100,
       squad: [],
-      bot: false
+      formation: "2-2", bot: false
     });
 
     socket.data.room = code;
@@ -551,15 +556,16 @@ io.on("connection", socket => {
     if (!room || !["auction","lineup"].includes(room.status)) return;
     const team = room.players.find(p=>p.id===socket.id);
     const slots = Object.hasOwn(FORMATIONS,data.formation) ? [...FORMATIONS[data.formation],"GK"] : null;
-    if (!team || !slots || !Array.isArray(data.lineup) || data.lineup.length!==5) return;
+    if (!team || !slots || !fits(team,null,data.formation) || (room.auction?.leader===team.id && !fits(team,room.auction.player,data.formation)) || !Array.isArray(data.lineup) || data.lineup.length!==5) return;
     const ids = data.lineup.filter(x=>x!==null);
     if (new Set(ids).size!==ids.length || !data.lineup.every((id,i)=>id===null || team.squad.some(p=>playerKey(p)===id && roles(p).includes(slots[i])))) return socket.emit("gameError","Posição inválida.");
-    team.formation=data.formation; team.lineup=data.lineup; updateRoom(room);
+    team.formation=data.formation; team.lineup=data.lineup; updateRoom(room); if(room.status==="auction" && room.auction?.state==="active") runAuction(room);
   });
   socket.on("startChampionship",()=>{
     const room=rooms[socket.data.room];
     if(room && room.host===socket.id) startChampionship(room);
   });
+  socket.on("penaltyChoice", data=>{const room=rooms[socket.data.room]; const m=room?.championship?.matches.find(m=>m.id===data?.matchId); if(m && require("./match").choosePenalty(m,socket.id,data.corner)) updateRoom(room);});
   socket.on("changeTactic", tactic=>{
     const room=rooms[socket.data.room];
     if(room?.status==="championship" && typeof tactic==="string" && ["defensive","balanced","offensive","pressing"].includes(tactic)) {
@@ -619,5 +625,5 @@ io.on("connection", socket => {
 const PORT = process.env.PORT || 3000;
 
 server.listen(PORT, () => {
-  console.log("Leilão de Craques V3.1 online!");
+  console.log("Leilão de Craques V3.4 online!");
 });
