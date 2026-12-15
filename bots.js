@@ -182,103 +182,38 @@ function getRole(position) {
   return "ATT";
 }
 
+const SLOT_ROLES = {"1-3":["DEF","ATT","ATT","ATT","GK"],"3-1":["DEF","DEF","DEF","ATT","GK"],"2-2":["DEF","DEF","ATT","ATT","GK"],"2-1-1":["DEF","DEF","MID","ATT","GK"],"1-1-2":["DEF","MID","ATT","ATT","GK"]};
+function eligibleRoles(p) {
+  return [...new Set([p.position,...(Array.isArray(p.positions)?p.positions:typeof p.positions==="string"?p.positions.split(/[,/;]+/):[])].filter(Boolean).map(getRole))];
+}
 function getMaxBid(bot, player, remainingPlayers = []) {
-  const slots = 5 - bot.squad.length;
-
-  if (slots <= 0) return 0;
-
-  const role = getRole(player.position);
-
-  const roles = bot.squad.map(
-    p => getRole(p.position)
-  );
-
-  const hasKeeper = roles.includes("GK");
-
-  if (role === "GK" && hasKeeper) return 0;
-
-  if (slots === 1 && !hasKeeper && role !== "GK") {
-    return 0;
+  const slots = SLOT_ROLES[bot.formation] || SLOT_ROLES["2-2"];
+  const squad = [...bot.squad, player];
+  if (squad.length > 5) return 0;
+  const future = slots.length - squad.length;
+  const pool = remainingPlayers.map(p=>({roles:eligibleRoles(p),overall:Number(p.overall)||75}));
+  let best = 0;
+  function visit(i, used, role) {
+    if(i < squad.length) {
+      slots.forEach((r,j)=>{if(!used.includes(j)&&eligibleRoles(squad[i]).includes(r)) visit(i+1,[...used,j],i===squad.length-1?r:role);});
+      return;
+    }
+    const needs=slots.filter((r,j)=>!used.includes(j));
+    const reserve=needs.reduce((sum,r)=>sum+(r==="GK"?12:10),0);
+    const available=Math.max(future===0?bot.balance:bot.balance-future,0);
+    const budget=Math.min(available,Math.max(1,bot.balance-reserve));
+    const overall=Number(player.overall)||80;
+    const alternatives=pool.filter(p=>p.roles.includes(role)&&p.overall>=overall-3).length;
+    const scarcity=alternatives===0?1.35:alternatives<=2?1.18:alternatives>=6?.85:1;
+    const style={economic:.86,aggressive:1.08,galactic:overall>=88?1.30:.85,defensive:["DEF","GK"].includes(role)?1.18:.9,offensive:["ATT","MID"].includes(role)?1.18:.9,strategist:1}[bot.personality]||1;
+    const difficulty={easy:.78,normal:.94,hard:1,legendary:1.08}[bot.difficulty]||1;
+    const fair=(bot.balance/(future+1))*(.65+Math.max(0,overall-70)*.035);
+    let value=Math.max(2,fair*scarcity*style*difficulty);
+    if(future===0) value=alternatives===0?bot.balance:Math.max(value,bot.balance*.65);
+    best=Math.max(best,Math.floor(Math.min(budget,value)));
   }
-
-  const reserve = 3 * (slots - 1);
-
-  const available = bot.balance - reserve;
-
-  if (available < 1) return 0;
-
-  const overall = Number(player.overall) || 80;
-
-  let value = 8 + Math.max(0, overall - 75) * 1.5;
-
-  if (!roles.includes(role)) {
-    value *= 1.25;
-  } else {
-    value *= 0.75;
-  }
-
-  switch (bot.personality) {
-    case "economic":
-      value *= 0.80;
-      break;
-
-    case "aggressive":
-      value *= 1.15;
-      break;
-
-    case "galactic":
-      value *= overall >= 88 ? 1.40 : 0.85;
-      break;
-
-    case "defensive":
-      value *= role === "DEF" || role === "GK"
-        ? 1.35 : 0.85;
-      break;
-
-    case "offensive":
-      value *= role === "ATT" || role === "MID"
-        ? 1.30 : 0.85;
-      break;
-
-    case "strategist":
-      value *= !roles.includes(role)
-        ? 1.15 : 0.90;
-      break;
-  }
-
-  const alternatives = remainingPlayers.filter(p =>
-    getRole(p.position) === role &&
-    Number(p.overall) >= overall - 2
-  ).length;
-
-  if (alternatives > 4) {
-    value *= 0.85;
-  }
-
-  if (!hasKeeper && role === "GK") {
-    value *= 1.20;
-  }
-
-  if (bot.difficulty === "easy") {
-    value *= 0.65 + Math.random() * 0.70;
-  }
-
-  if (bot.difficulty === "normal") {
-    value *= 0.90 + Math.random() * 0.20;
-  }
-
-  if (bot.difficulty === "legendary") {
-    value *= 1.08;
-  }
-
-  if (slots === 1) {
-    value *= 1.25;
-  }
-
-  return Math.max(
-    0,
-    Math.floor(Math.min(value, available))
-  );
+  visit(0,[],null);
+  return best;
 }
 
 function decideBid(
