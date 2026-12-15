@@ -331,13 +331,14 @@ summary{cursor:pointer}
 #matchProgress progress{width:100%;height:12px;accent-color:var(--green);margin:10px 0}.postPanel{background:#f2f6f3;border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0}.postPanel small{display:block;margin:8px 0}.scoreboard{overflow-wrap:anywhere}#feed:empty,#tactics:empty,#matchStats:empty,#matchProgress:empty{display:none}
 
 .feed .eventCard,.penSave{display:flex;align-items:center;gap:10px;padding:9px;background:#e8f2eb;border-radius:9px;margin:4px 0}.eventPhoto{width:54px;height:54px;flex:0 0 54px;object-fit:cover;object-position:center 22%;border-radius:10px;background:#dce5df}.eventPhotoFallback{display:grid;place-items:center;font-size:25px}.feed .eventCard div{border:0;padding:0}.eventCard small{display:block}.scoreboard.goalFlash{animation:goalFlash 2s ease-out}@keyframes goalFlash{0%,25%{background:#27844e;box-shadow:inset 0 0 0 3px #f6d34b}100%{background:#124b31;box-shadow:none}}@media(prefers-reduced-motion:reduce){.scoreboard.goalFlash{animation:none}}
+.penClock{text-align:center;font-size:24px;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums;margin:8px 0}.penClock.urgent{color:#d83b45}
 </style>
 </head>
 <body>
 
 <header>
  <span>⚽ LEILÃO DE CRAQUES</span>
- <small>V3.5.1 • Online</small>
+ <small>V3.5.2 • Online</small>
 </header>
 
 <main>
@@ -783,7 +784,7 @@ function renderCompetition(){
 function renderExtras(c,m,own){
  const root=$("extras");
  if(m?.status==="penalties"){
- const p=m.penalties, stamp=m.id+":"+p.turn+":"+!!p.reveal+":"+p.ready.join();if(root.dataset.stamp===stamp)return;root.dataset.stamp=stamp;root.replaceChildren();const home=p.turn%2===0;const shooter=home?m.home:m.away;root.append(element("h3","",p.reveal?(p.reveal.scored?"GOL!":"DEFESA!"):own?(shooter.id===socket.id?"Escolha onde chutar":"Escolha onde defender"):"Disputa de pênaltis"));const goal=element("div","penGoal"),coords=[[15,20],[15,80],[50,50],[85,20],[85,80]];const keeper=element("span","keeperIcon","🧤"),ball=element("span","kickBall","⚽");function pos(e,xy){e.style.left=xy[0]+"%";e.style.top=xy[1]+"%"}pos(keeper,[50,65]);pos(ball,[50,110]);goal.append(keeper,ball);coords.forEach((xy,i)=>{const b=element("button","","");b.setAttribute("aria-label",["Superior esquerdo","Inferior esquerdo","Centro","Superior direito","Inferior direito"][i]);pos(b,xy);b.disabled=!own||!!p.reveal||p.ready.includes(socket.id);b.onclick=()=>socket.emit("penaltyChoice",{matchId:m.id,corner:i});goal.append(b)});root.append(goal);if(p.reveal&&!p.reveal.scored){const defending=p.turn%2===1?m.away:m.home;const g=(defending.squad||[]).find(x=>role(x.position)==="GK");if(g){const save=element("div","penSave");save.append(eventPortrait(g),element("strong","",g.name+" defendeu o pênalti!"));root.append(save);}}if(p.reveal)requestAnimationFrame(()=>{pos(keeper,coords[p.reveal.dive]);pos(ball,coords[p.reveal.shot])});return;
+ const p=m.penalties, stamp=m.id+":"+p.turn+":"+!!p.reveal+":"+p.ready.join();if(root.dataset.stamp===stamp)return;root.dataset.stamp=stamp;root.replaceChildren();const home=p.turn%2===0;const shooter=home?m.home:m.away;root.append(element("h3","",p.reveal?(p.reveal.scored?"GOL!":"DEFESA!"):own?(shooter.id===socket.id?"Escolha onde chutar":"Escolha onde defender"):"Disputa de pênaltis"));if(!p.reveal){const clock=element("div","penClock");clock.id="penClock";clock.dataset.deadline=p.deadline;root.append(clock);updatePenClock();}const goal=element("div","penGoal"),coords=[[15,20],[15,80],[50,50],[85,20],[85,80]];const keeper=element("span","keeperIcon","🧤"),ball=element("span","kickBall","⚽");function pos(e,xy){e.style.left=xy[0]+"%";e.style.top=xy[1]+"%"}pos(keeper,[50,65]);pos(ball,[50,110]);goal.append(keeper,ball);coords.forEach((xy,i)=>{const b=element("button","","");b.setAttribute("aria-label",["Superior esquerdo","Inferior esquerdo","Centro","Superior direito","Inferior direito"][i]);pos(b,xy);b.disabled=!own||!!p.reveal||p.ready.includes(socket.id);b.onclick=()=>{if(Date.now()>=p.deadline)return;goal.querySelectorAll("button").forEach(x=>x.disabled=true);b.style.background="#f6d34b";socket.emit("penaltyChoice",{matchId:m.id,corner:i});};goal.append(b)});root.append(goal);if(p.reveal&&!p.reveal.scored){const defending=p.turn%2===1?m.away:m.home;const g=(defending.squad||[]).find(x=>role(x.position)==="GK");if(g){const save=element("div","penSave");save.append(eventPortrait(g),element("strong","",g.name+" defendeu o pênalti!"));root.append(save);}}if(p.reveal)requestAnimationFrame(()=>{pos(keeper,coords[p.reveal.dive]);pos(ball,coords[p.reveal.shot])});return;
  }
  root.dataset.stamp="";root.replaceChildren();
  if(c.status!=="break"&&c.status!=="finished")return;
@@ -819,6 +820,8 @@ socket.on("disconnect",()=>{
  error("Conexão perdida. Entre novamente na sala.");
 });
 
+function updatePenClock(){const el=$("penClock");if(!el)return;const left=Math.max(0,Math.ceil((Number(el.dataset.deadline)-Date.now())/1000));el.textContent=left+"s";el.classList.toggle("urgent",left<=1);if(!left)$("extras").querySelectorAll(".penGoal button").forEach(b=>b.disabled=true);}
+setInterval(updatePenClock,100);
 setInterval(()=>{
  if(room?.status==="lineup")$("lineupClock").textContent="Início em "+Math.max(0,Math.ceil((room.lineupDeadline-Date.now())/1000))+"s";
  const a=room?.auction;
