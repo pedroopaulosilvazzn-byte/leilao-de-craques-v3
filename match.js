@@ -337,7 +337,7 @@ function botStrategy(match, team, opponent) {
 
 const secret = new WeakMap();
 function penaltyShootout(match) {
- match.status="penalties"; match.penalties={home:0,away:0,kicks:[],turn:0,deadline:Date.now()+5000,ready:[]}; secret.set(match,{});
+ match.status="penalties"; match.penalties={home:0,away:0,kicks:[],turn:0,deadline:Date.now()+3000,ready:[]}; secret.set(match,{});
 }
 function choosePenalty(m,id,corner){
  if(m.status!=="penalties" || !Number.isInteger(corner)||corner<0||corner>4||![m.home.id,m.away.id].includes(id)||m.penalties.reveal||Date.now()>=m.penalties.deadline)return false;
@@ -346,7 +346,7 @@ function choosePenalty(m,id,corner){
 function tickPenalty(m){
  if(m.status!=="penalties")return;
  const p=m.penalties, now=Date.now();
- if(p.reveal){if(now<p.deadline)return; if(p.turn>=10 && p.turn%2===0 && p.home!==p.away){m.winner=p.home>p.away?m.home.id:m.away.id;m.status="finished";return;} p.reveal=null;p.ready=[];p.deadline=now+5000;secret.set(m,{});return;}
+ if(p.reveal){if(now<p.deadline)return; if(p.turn>=10 && p.turn%2===0 && p.home!==p.away){m.winner=p.home>p.away?m.home.id:m.away.id;m.status="finished";return;} p.reveal=null;p.ready=[];p.deadline=now+3000;secret.set(m,{});return;}
  const choices=secret.get(m); for(const t of [m.home,m.away])if(t.bot&&!Object.hasOwn(choices,t.id))choosePenalty(m,t.id,Math.floor(Math.random()*5));
  if(now<p.deadline && p.ready.length<2)return;
  const h=p.turn%2===0, shooter=h?m.home:m.away, keeper=h?m.away:m.home;
